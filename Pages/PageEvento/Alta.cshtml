@@ -1,0 +1,48 @@
+﻿@page
+@model Alquiler_Eventos.Pages.PageEvento.AltaModel
+@{
+    ViewData["Title"] = "Agregar evento";
+}
+<div>
+    <h1 class="display-4 text-center">Agregar evento</h1>
+    <hr />
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+    }
+    <form method="post">
+        <div class="row"><div class="col-sm-6">
+            <div class="form-group">
+                <label for="id">ID:</label>
+                <input class="form-control" type="text" id="id" asp-for="id" />
+            </div>
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input class="form-control" type="text" id="nombre" asp-for="nombre" />
+            </div>
+            <div class="form-group">
+                <label for="fecha">Fecha del evento:</label>
+                <input class="form-control" type="date" id="fecha" asp-for="fecha" />
+            </div>
+            <div class="form-group">
+                <label for="ubicacion">Ubicación:</label>
+                <input class="form-control" type="text" id="ubicacion" asp-for="ubicacion" />
+            </div>
+            <div class="form-group">
+                <label for="horaInicio">Hora de inicio:</label>
+                <input class="form-control" type="time" id="horaInicio" asp-for="horaInicio" />
+            </div>
+            <div class="form-group">
+                <label for="horaFin">Hora de fin:</label>
+                <input class="form-control" type="time" id="horaFin" asp-for="horaFin" />
+            </div>
+            <div class="form-group">
+                <label for="cantAsistentes">Cantidad de asistentes:</label>
+                <input class="form-control" type="text" id="cantAsistentes" asp-for="cantAsistentes" />
+            </div>
+        </div></div>
+        <hr />
+        <button class="btn btn-success" type="submit" asp-page-handler="Agregar">Agregar</button>
+    </form>
+    <a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>
+</div>

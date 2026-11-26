@@ -1,0 +1,52 @@
+﻿using Alquiler_Eventos.Dominio;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace Alquiler_Eventos.Pages.PageEvento
+{
+    public class EliminarModel : PageModel
+    {
+        public Evento registro { get; set; } = new Evento();
+        public string Mensaje { get; set; } = "";
+
+        public void OnGet(int id)
+        {
+            try
+            {
+                Controladora unaControladora = new Controladora();
+                registro = unaControladora.BuscarEvento(id);
+                if (registro == null)
+                {
+                    throw new Exception("El evento no existe.");
+                }
+            }
+            catch (Exception Error)
+            {
+                registro = null;
+                Mensaje = Error.Message;
+            }
+        }
+        public IActionResult OnPostEliminar()
+        {
+            try
+            {
+                if (!int.TryParse(Request.Form["id"], out _) || int.Parse(Request.Form["id"]) <= 0)
+                {
+                    throw new Exception("Debe ingresar un ID numérico mayor que cero.");
+                }
+                Controladora unaControladora = new Controladora();
+                registro = unaControladora.BuscarEvento(int.Parse(Request.Form["id"]));
+                if (!unaControladora.BajaEvento(int.Parse(Request.Form["id"])))
+                {
+                    throw new Exception("El evento no existe.");
+                }
+                return Redirect("/PageEvento/Listar");
+            }
+            catch (Exception Error)
+            {
+                Mensaje = Error.Message;
+                return Page();
+            }
+        }
+    }
+}

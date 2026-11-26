@@ -1,0 +1,63 @@
+﻿@page
+@model Alquiler_Eventos.Pages.PageEquipamiento.ModificarModel
+@{
+    ViewData["Title"] = "Modificar equipamiento";
+}
+<div>
+    <h1 class="display-4 text-center">Modificar equipamiento</h1>
+    <hr />
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+    }
+    @if (Model.registro != null)
+    {
+    <form method="post">
+        <div class="row"><div class="col-sm-6">
+            <div class="form-group">
+                <label for="id">ID:</label>
+                <input class="form-control" type="text" id="id" name="id" asp-for="id" readonly />
+            </div>
+            <div class="form-group">
+                <label for="codigo">Código:</label>
+                <input class="form-control" type="text" id="codigo" name="codigo" asp-for="codigo" />
+            </div>
+            <div class="form-group">
+                <label for="estado">Estado:</label>
+                <input class="form-control" type="text" id="estado" name="estado" asp-for="estado" />
+            </div>
+            <div class="form-group">
+                <label for="idDeposito">Depósito:</label>
+                <select class="form-control" id="idDeposito" name="idDeposito" asp-for="idDeposito">
+                    <option value="">Seleccione un depósito</option>
+                    @foreach (Dominio.Deposito unRegistro in Model.Depositos)
+                    {
+                        <option value="@unRegistro.Id">@unRegistro.Nombre</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="idTipoEquipamiento">Tipo de equipamiento:</label>
+                <select class="form-control" id="idTipoEquipamiento" name="idTipoEquipamiento" asp-for="idTipoEquipamiento">
+                    <option value="">Seleccione un tipo de equipamiento</option>
+                    @foreach (Dominio.TipoEquipamiento unRegistro in Model.TiposEquipamiento)
+                    {
+                        <option value="@unRegistro.Id">@unRegistro.Nombre</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="observaciones">Observaciones:</label>
+                <input class="form-control" type="text" id="observaciones" name="observaciones" asp-for="observaciones" />
+            </div>
+        </div></div>
+        <hr />
+        <button class="btn btn-success" type="submit" asp-page-handler="Modificar">Modificar</button>
+        <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+    </form>
+    }
+    else
+    {
+        <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+    }
+</div>

@@ -1,0 +1,33 @@
+﻿@page
+@model Alquiler_Eventos.Pages.PageEquipamiento.EliminarModel
+@{
+    ViewData["Title"] = "Eliminar equipamiento";
+}
+<div>
+    <h1 class="display-4 text-center">Eliminar equipamiento</h1>
+    <hr />
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+    }
+    @if (Model.registro != null && Model.registro.Id > 0)
+    {
+        <dl class="row">
+            <dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.registro.Id</dd>
+            <dt class="col-sm-3">Código</dt><dd class="col-sm-9">@Model.registro.Codigo</dd>
+            <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@Model.registro.Estado</dd>
+            <dt class="col-sm-3">Depósito</dt><dd class="col-sm-9">@Model.registro.Deposito.Nombre</dd>
+            <dt class="col-sm-3">Tipo de equipamiento</dt><dd class="col-sm-9">@Model.registro.TipoEquipamiento.Nombre</dd>
+            <dt class="col-sm-3">Observaciones</dt><dd class="col-sm-9">@Model.registro.Observaciones</dd>
+        </dl>
+        <form method="post">
+            <input type="hidden" name="id" value="@Model.registro.Id" />
+            <button class="btn btn-danger" type="submit" asp-page-handler="Eliminar">Eliminar</button>
+            <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+        </form>
+    }
+    else
+    {
+        <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+    }
+</div>

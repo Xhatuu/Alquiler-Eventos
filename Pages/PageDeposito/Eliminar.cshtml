@@ -1,0 +1,31 @@
+﻿@page
+@model Alquiler_Eventos.Pages.PageDeposito.EliminarModel
+@{
+    ViewData["Title"] = "Eliminar depósito";
+}
+<div>
+    <h1 class="display-4 text-center">Eliminar depósito</h1>
+    <hr />
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+    }
+    @if (Model.registro != null && Model.registro.Id > 0)
+    {
+        <dl class="row">
+            <dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.registro.Id</dd>
+            <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">@Model.registro.Nombre</dd>
+            <dt class="col-sm-3">Dirección</dt><dd class="col-sm-9">@Model.registro.Direccion</dd>
+            <dt class="col-sm-3">Descripción</dt><dd class="col-sm-9">@Model.registro.Descripcion</dd>
+        </dl>
+        <form method="post">
+            <input type="hidden" name="id" value="@Model.registro.Id" />
+            <button class="btn btn-danger" type="submit" asp-page-handler="Eliminar">Eliminar</button>
+            <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+        </form>
+    }
+    else
+    {
+        <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+    }
+</div>

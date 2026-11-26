@@ -18,22 +18,30 @@ namespace Alquiler_Eventos.Pages.PageCliente
         public string Mensaje { get; set; } = "";
         public void OnGet(int id)
         {
-            Controladora unaControladora = new Controladora();
-            cliente = unaControladora.BuscarCliente(id);
-            if (cliente != null)
+            try
             {
-                this.id = cliente.Id;
-                nombre = cliente.Nombre;
-                tipo = cliente.Tipo;
-                documento = cliente.Documento;
-                direccion = cliente.Direccion;
-                telefono = cliente.Telefono;
-                email = cliente.Email;
-                activo = cliente.Activo;
+                Controladora unaControladora = new Controladora();
+                cliente = unaControladora.BuscarCliente(id);
+                if (cliente != null)
+                {
+                    this.id = cliente.Id;
+                    nombre = cliente.Nombre;
+                    tipo = cliente.Tipo;
+                    documento = cliente.Documento;
+                    direccion = cliente.Direccion;
+                    telefono = cliente.Telefono;
+                    email = cliente.Email;
+                    activo = cliente.Activo;
+                }
+                else
+                {
+                    Mensaje = "El Cliente no existe";
+                }
             }
-            else
+            catch (Exception Error)
             {
-                Mensaje = "El Cliente no existe";
+                cliente = null;
+                Mensaje = Error.Message;
             }
         }
         public IActionResult OnPostModificar()
@@ -84,7 +92,7 @@ namespace Alquiler_Eventos.Pages.PageCliente
                 string Direccion = Request.Form["direccion"];
                 string Telefono = Request.Form["telefono"];
                 string Email = Request.Form["email"];
-                bool Activo = Request.Form["activo"] == "on";
+                bool Activo = activo;
 
                 Controladora unaControladora = new Controladora();
 

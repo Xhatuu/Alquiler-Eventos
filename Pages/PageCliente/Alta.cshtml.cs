@@ -1,4 +1,4 @@
-using Alquiler_Eventos.Dominio;
+﻿using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -31,7 +31,7 @@ namespace Alquiler_Eventos.Pages.PageCliente
                 {
                     throw new Exception("El ID del Cliente debe ser un numero");
                 }
-                if (Request.Form["nombre"] == "")
+                if (int.Parse(Request.Form["id"]) <= 0)
                 {
                     throw new Exception("El ID del Cliente debe ser mayor que cero");
                 }
@@ -68,7 +68,7 @@ namespace Alquiler_Eventos.Pages.PageCliente
                 string Direccion = Request.Form["direccion"];
                 string Telefono = Request.Form["telefono"];
                 string Email = Request.Form["email"];
-                bool Activo = Request.Form["activo"] == "on";
+                bool Activo = activo;
 
                 Cliente unCliente = new Cliente(Id, Nombre, Tipo, Documento, Direccion, Telefono, Email, Activo);
 
@@ -89,4 +89,3 @@ namespace Alquiler_Eventos.Pages.PageCliente
         }
     }
 }
-

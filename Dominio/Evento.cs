@@ -1,6 +1,4 @@
-﻿using System.Reflection.PortableExecutable;
-
-namespace Alquiler_Eventos.Dominio
+﻿namespace Alquiler_Eventos.Dominio
 {
     public class Evento
     {
@@ -8,19 +6,19 @@ namespace Alquiler_Eventos.Dominio
         private string aNombre;
         private DateTime aFecha;
         private string aUbicacion;
-        private TimeSpan aHoraInicio;
-        private TimeSpan aHoraFin;
+        private string aHoraInicio;
+        private string aHoraFin;
         private int aCantAsistentes;
 
         public int Id { get { return aId; } set { aId = value; } }
         public string Nombre { get { return aNombre; } set { aNombre = value; } }
         public DateTime Fecha { get { return aFecha; } set { aFecha = value; } }
         public string Ubicacion { get { return aUbicacion; } set { aUbicacion = value; } }
-        public TimeSpan HoraInicio { get { return aHoraInicio; } set { aHoraInicio = value; } }
-        public TimeSpan HoraFin { get { return aHoraFin; } set { aHoraFin = value; } }
-        private int CantAsistentes { get { return aCantAsistentes; } set { aCantAsistentes = value; } }
+        public string HoraInicio { get { return aHoraInicio; } set { aHoraInicio = value; } }
+        public string HoraFin { get { return aHoraFin; } set { aHoraFin = value; } }
+        public int CantAsistentes { get { return aCantAsistentes; } set { aCantAsistentes = value; } }
 
-        public Evento(int pId, string pNombre, DateTime pFecha, string pUbicacion, TimeSpan pHoraInicio,  TimeSpan pHoraFin, int pCantAsistentes)
+        public Evento(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio,  string pHoraFin, int pCantAsistentes)
         {
             aId = pId;
             aNombre = pNombre;
@@ -37,8 +35,8 @@ namespace Alquiler_Eventos.Dominio
             aNombre = "";
             aFecha = DateTime.Now;
             aUbicacion = "";
-            aHoraInicio = TimeSpan.Zero;
-            aHoraFin = TimeSpan.Zero;
+            aHoraInicio = "";
+            aHoraFin = "";
             aCantAsistentes = 0;
         }
 

@@ -1,0 +1,50 @@
+﻿@page
+@model Alquiler_Eventos.Pages.PageContratacion.DetalleModel
+@{
+    ViewData["Title"] = "Detalle de contratación";
+}
+<div>
+    <h1 class="display-4 text-center">Detalle de contratación</h1>
+    <hr />
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+    }
+    @if (Model.registro != null && Model.registro.Id > 0)
+    {
+        <dl class="row">
+            <dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.registro.Id</dd>
+            <dt class="col-sm-3">Fecha de contratación</dt><dd class="col-sm-9">@Model.registro.Fecha.ToShortDateString()</dd>
+            <dt class="col-sm-3">Cliente</dt><dd class="col-sm-9">@Model.registro.Cliente.Nombre</dd>
+            <dt class="col-sm-3">Evento</dt><dd class="col-sm-9">@Model.registro.Evento.Nombre</dd>
+            <dt class="col-sm-3">Fecha del evento</dt><dd class="col-sm-9">@Model.registro.Evento.Fecha.ToShortDateString()</dd>
+            <dt class="col-sm-3">Inicio del alquiler</dt><dd class="col-sm-9">@Model.registro.FechaInicio.ToShortDateString()</dd>
+            <dt class="col-sm-3">Fin del alquiler</dt><dd class="col-sm-9">@Model.registro.FechaFin.ToShortDateString()</dd>
+            <dt class="col-sm-3">Estado de la solicitud</dt><dd class="col-sm-9">@Model.registro.EstadoSolicitud</dd>
+            <dt class="col-sm-3">Observaciones</dt><dd class="col-sm-9">@Model.registro.Observaciones</dd>
+        </dl>
+        <table class="table text-center">
+            <thead><tr><th>Equipamiento</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead>
+            <tbody>
+            @foreach (Dominio.LineaContratacion unaLinea in Model.registro.LineasContratacion)
+            {
+                <tr>
+                    <td>@unaLinea.Equipamiento.Codigo - @unaLinea.Equipamiento.TipoEquipamiento.Nombre</td>
+                    <td>@unaLinea.Precio</td><td>@unaLinea.Cantidad</td><td>@unaLinea.SubTotal</td>
+                </tr>
+            }
+            </tbody>
+            <tfoot><tr><td colspan="3"><strong>Total:</strong></td><td>@Model.registro.Total</td></tr></tfoot>
+        </table>
+        <form method="post">
+            <input type="hidden" name="id" value="@Model.registro.Id" />
+            <label for="estadoSolicitud">Estado de la solicitud:</label>
+            <select class="form-control" id="estadoSolicitud" asp-for="estadoSolicitud">
+                <option value="Aprobada">Aprobada</option>
+                <option value="Rechazada">Rechazada</option>
+            </select>
+            <button class="btn btn-success mt-2" type="submit" asp-page-handler="CambiarEstado">Guardar estado</button>
+        </form>
+    }
+    <a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>
+</div>

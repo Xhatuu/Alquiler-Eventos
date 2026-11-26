@@ -11,11 +11,19 @@ namespace Alquiler_Eventos.Pages.PageCliente
 
         public void OnGet(int id)
         {
-            Controladora unaControladora = new Controladora();
-            cliente = unaControladora.BuscarCliente(id);
-            if (cliente == null)
+            try
             {
-                Mensaje = "El Cliente no existe";
+                Controladora unaControladora = new Controladora();
+                cliente = unaControladora.BuscarCliente(id);
+                if (cliente == null)
+                {
+                    Mensaje = "El Cliente no existe";
+                }
+            }
+            catch (Exception Error)
+            {
+                cliente = null;
+                Mensaje = Error.Message;
             }
         }
         public IActionResult OnPostEliminar()
