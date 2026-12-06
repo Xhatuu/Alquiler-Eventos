@@ -1,4 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
+using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -6,38 +6,23 @@ namespace Alquiler_Eventos.Pages.PageContratacion
 {
     public class AltaModel : PageModel
     {
-        public string Mensaje { get; set; } = "";
         public List<Cliente> Clientes { get; set; } = new List<Cliente>();
         public List<Evento> Eventos { get; set; } = new List<Evento>();
         public List<Equipamiento> Equipamientos { get; set; } = new List<Equipamiento>();
-        public double Total { get; set; }
-
-        [BindProperty] public string id { get; set; } = "";
-        [BindProperty] public DateTime fecha { get; set; } = DateTime.Now;
-        [BindProperty] public string idCliente { get; set; } = "";
-        [BindProperty] public string idEvento { get; set; } = "";
-        [BindProperty] public DateTime fechaInicio { get; set; } = DateTime.Now;
-        [BindProperty] public DateTime fechaFin { get; set; } = DateTime.Now;
-        [BindProperty] public string estadoSolicitud { get; set; } = "Aprobada";
-        [BindProperty] public string observaciones { get; set; } = "";
-        [BindProperty] public string idEquipamiento { get; set; } = "";
-        [BindProperty] public string cantidad { get; set; } = "";
         public List<LineaContratacion> LineasContratacion { get; set; } = new List<LineaContratacion>();
+        public string Mensaje { get; set; } = "";
+        public Contratacion Contratacion { get; set; } = new Contratacion();
+        public int idCliente { get; set; }
+        public int idEvento { get; set; }
+        public int idEquipamiento { get; set; }
+        public int Cantidad { get; set; }
+        public double Total { get; set; }
 
         public void OnGet()
         {
-            try
-            {
-                Controladora unaControladora = new Controladora();
-                unaControladora.LimpiarLineasContratacion();
-                CargarDatos();
-            }
-            catch (Exception Error)
-            {
-                Mensaje = Error.Message;
-            }
+            Contratacion = new Contratacion();
+            CargarDatos();
         }
-
         private void CargarDatos()
         {
             Controladora unaControladora = new Controladora();
@@ -45,86 +30,84 @@ namespace Alquiler_Eventos.Pages.PageContratacion
             Eventos = unaControladora.ListarEventos();
             Equipamientos = unaControladora.ListarEquipamientos();
             LineasContratacion = unaControladora.ListarLineasContratacion();
-        }
-
-        private void CargarLineas()
-        {
+            Contratacion.Id = unaControladora.ProximoIdContratacion();
             Total = 0;
             foreach (LineaContratacion unaLinea in LineasContratacion)
             {
-                Equipamiento unEquipamiento = null;
-                foreach (Equipamiento unEquipo in Equipamientos)
-                {
-                    if (unEquipo.Id == unaLinea.Equipamiento.Id)
-                    {
-                        unEquipamiento = unEquipo;
-                    }
-                }
-                if (unEquipamiento == null)
-                {
-                    throw new Exception("Uno de los equipamientos seleccionados no existe.");
-                }
-                if (unaLinea.Cantidad <= 0)
-                {
-                    throw new Exception("La cantidad debe ser mayor que cero.");
-                }
-                unaLinea.Equipamiento = unEquipamiento;
-                unaLinea.Precio = unEquipamiento.TipoEquipamiento.PrecioAlquiler;
-                unaLinea.SubTotal = unaLinea.Precio * unaLinea.Cantidad;
                 Total += unaLinea.SubTotal;
             }
         }
-
         public IActionResult OnPostAgregarLinea()
         {
             try
             {
                 CargarDatos();
-                CargarLineas();
-                if (!int.TryParse(idEquipamiento, out _) || int.Parse(idEquipamiento) <= 0)
+                if (Request.Form["idCliente"] != "")
+                {
+                    idCliente = int.Parse(Request.Form["idCliente"]);
+                }
+                if (Request.Form["idEvento"] != "")
+                {
+                    idEvento = int.Parse(Request.Form["idEvento"]);
+                }
+                Contratacion.Fecha = DateTime.Parse(Request.Form["fecha"]);
+                Contratacion.FechaInicio = DateTime.Parse(Request.Form["fechaInicio"]);
+                Contratacion.FechaFin = DateTime.Parse(Request.Form["fechaFin"]);
+                Contratacion.EstadoSolicitud = Request.Form["estadoSolicitud"];
+                if (Request.Form["idEquipamiento"] == "")
                 {
                     throw new Exception("Debe seleccionar un equipamiento.");
                 }
-                if (!int.TryParse(cantidad, out _) || int.Parse(cantidad) <= 0)
+                if (!int.TryParse(Request.Form["idEquipamiento"], out _))
                 {
-                    throw new Exception("Debe ingresar una cantidad mayor que cero.");
+                    throw new Exception("El ID del equipamiento debe ser un numero.");
                 }
-                Equipamiento unEquipamiento = null;
-                foreach (Equipamiento unEquipo in Equipamientos)
+                if (Request.Form["cantidad"] == "")
                 {
-                    if (unEquipo.Id == int.Parse(idEquipamiento))
-                    {
-                        unEquipamiento = unEquipo;
-                    }
+                    throw new Exception("Debe ingresar la cantidad.");
                 }
+                if (!int.TryParse(Request.Form["cantidad"], out _))
+                {
+                    throw new Exception("La cantidad debe ser un numero.");
+                }
+                idEquipamiento = int.Parse(Request.Form["idEquipamiento"]);
+                Cantidad = int.Parse(Request.Form["cantidad"]);
+                Controladora unaControladora = new Controladora();
+                Equipamiento unEquipamiento = unaControladora.BuscarEquipamiento(idEquipamiento);
                 if (unEquipamiento == null)
                 {
                     throw new Exception("El equipamiento no existe.");
                 }
+                if (Cantidad <= 0)
+                {
+                    throw new Exception("Debe ingresar una cantidad mayor que cero.");
+                }
                 foreach (LineaContratacion unaLinea in LineasContratacion)
                 {
-                    if (unaLinea.Equipamiento.Id == unEquipamiento.Id)
+                    if (unaLinea.Equipamiento.Id == idEquipamiento)
                     {
                         throw new Exception("El equipamiento ya fue agregado a la contratación.");
                     }
                 }
-                if (unEquipamiento.TipoEquipamiento.Individualizado && int.Parse(cantidad) != 1)
+                if (unEquipamiento.TipoEquipamiento.Individualizado && Cantidad != 1)
                 {
                     throw new Exception("La cantidad de un equipamiento individualizado debe ser uno.");
                 }
-                double Precio = unEquipamiento.TipoEquipamiento.PrecioAlquiler;
-                if (Precio < 0)
+                if (Contratacion.EstadoSolicitud == "Aprobada")
                 {
-                    throw new Exception("El precio de alquiler no puede ser negativo.");
+                    int Disponible = unaControladora.CantidadDisponibleEquipamiento(unEquipamiento, Contratacion.FechaInicio, Contratacion.FechaFin, 0, unaControladora.ListarContrataciones());
+                    if (Disponible < Cantidad)
+                    {
+                        throw new Exception("No hay suficiente disponibilidad en las fechas seleccionadas. Disponible: " + Disponible);
+                    }
                 }
-                LineaContratacion nuevaLinea = new LineaContratacion(LineasContratacion.Count + 1, unEquipamiento, int.Parse(cantidad), Precio, Precio * int.Parse(cantidad));
-                Controladora unaControladora = new Controladora();
+                double Precio = unEquipamiento.TipoEquipamiento.PrecioAlquiler;
+                double SubTotal = Precio * Cantidad;
+                LineaContratacion nuevaLinea = new LineaContratacion(LineasContratacion.Count + 1, unEquipamiento, Cantidad, Precio, SubTotal);
                 unaControladora.AltaLineaContratacion(nuevaLinea);
-                Total += nuevaLinea.SubTotal;
-                idEquipamiento = "";
-                cantidad = "";
-                ModelState.Remove("idEquipamiento");
-                ModelState.Remove("cantidad");
+                Total += SubTotal;
+                idEquipamiento = 0;
+                Cantidad = 0;
             }
             catch (Exception Error)
             {
@@ -132,32 +115,38 @@ namespace Alquiler_Eventos.Pages.PageContratacion
             }
             return Page();
         }
-
         public IActionResult OnPostQuitarLinea()
         {
             try
             {
                 CargarDatos();
-                CargarLineas();
+                if (Request.Form["idCliente"] != "")
+                {
+                    idCliente = int.Parse(Request.Form["idCliente"]);
+                }
+                if (Request.Form["idEvento"] != "")
+                {
+                    idEvento = int.Parse(Request.Form["idEvento"]);
+                }
+                Contratacion.Fecha = DateTime.Parse(Request.Form["fecha"]);
+                Contratacion.FechaInicio = DateTime.Parse(Request.Form["fechaInicio"]);
+                Contratacion.FechaFin = DateTime.Parse(Request.Form["fechaFin"]);
+                Contratacion.EstadoSolicitud = Request.Form["estadoSolicitud"];
+                if (Request.Form["idLinea"] == "")
+                {
+                    throw new Exception("Debe seleccionar una línea.");
+                }
                 if (!int.TryParse(Request.Form["idLinea"], out _))
                 {
-                    throw new Exception("Debe seleccionar una línea válida.");
+                    throw new Exception("El ID de la línea debe ser un numero.");
                 }
-                LineaContratacion LineaAEliminar = null;
-                foreach (LineaContratacion unaLinea in LineasContratacion)
-                {
-                    if (unaLinea.Id == int.Parse(Request.Form["idLinea"]))
-                    {
-                        LineaAEliminar = unaLinea;
-                    }
-                }
-                if (LineaAEliminar == null)
+                int IdLinea = int.Parse(Request.Form["idLinea"]);
+                Controladora unaControladora = new Controladora();
+                if (!unaControladora.BajaLineaContratacion(IdLinea))
                 {
                     throw new Exception("La línea no existe.");
                 }
-                Controladora unaControladora = new Controladora();
-                unaControladora.BajaLineaContratacion(LineaAEliminar.Id);
-                CargarLineas();
+                CargarDatos();
             }
             catch (Exception Error)
             {
@@ -165,43 +154,57 @@ namespace Alquiler_Eventos.Pages.PageContratacion
             }
             return Page();
         }
-
+        public IActionResult OnPostCancelar()
+        {
+            Controladora unaControladora = new Controladora();
+            unaControladora.LimpiarLineasContratacion();
+            return Redirect("/PageContratacion/Listar");
+        }
         public IActionResult OnPostAgregarContratacion()
         {
             try
             {
                 CargarDatos();
-                CargarLineas();
-                if (!int.TryParse(id, out _) || int.Parse(id) <= 0)
+                if (Request.Form["idCliente"] != "")
                 {
-                    throw new Exception("Debe ingresar un ID numérico mayor que cero.");
+                    idCliente = int.Parse(Request.Form["idCliente"]);
                 }
-                if (Request.Form["fecha"] == "" || Request.Form["fechaInicio"] == "" || Request.Form["fechaFin"] == "")
+                if (Request.Form["idEvento"] != "")
                 {
-                    throw new Exception("Debe ingresar la fecha de contratación y las fechas del alquiler.");
+                    idEvento = int.Parse(Request.Form["idEvento"]);
                 }
-                if (!int.TryParse(idCliente, out _) || int.Parse(idCliente) <= 0)
+                Contratacion.Fecha = DateTime.Parse(Request.Form["fecha"]);
+                Contratacion.FechaInicio = DateTime.Parse(Request.Form["fechaInicio"]);
+                Contratacion.FechaFin = DateTime.Parse(Request.Form["fechaFin"]);
+                Contratacion.EstadoSolicitud = Request.Form["estadoSolicitud"];
+                if (Request.Form["idCliente"] == "")
                 {
                     throw new Exception("Debe seleccionar un cliente.");
                 }
-                if (!int.TryParse(idEvento, out _) || int.Parse(idEvento) <= 0)
+                if (Request.Form["idEvento"] == "")
                 {
                     throw new Exception("Debe seleccionar un evento.");
                 }
+                if (Request.Form["estadoSolicitud"] == "")
+                {
+                    throw new Exception("Debe ingresar el estado de la solicitud.");
+                }
                 Controladora unaControladora = new Controladora();
-                Cliente unCliente = unaControladora.BuscarCliente(int.Parse(idCliente));
-                Evento unEvento = unaControladora.BuscarEvento(int.Parse(idEvento));
-                if (unCliente == null || unEvento == null)
+                Cliente unCliente = unaControladora.BuscarCliente(idCliente);
+                Evento unEvento = unaControladora.BuscarEvento(idEvento);
+                if (unCliente == null)
                 {
                     throw new Exception("Debe seleccionar un cliente y un evento existentes.");
                 }
-                string Observaciones = "";
-                if (observaciones != null)
+                if (unEvento == null)
                 {
-                    Observaciones = observaciones;
+                    throw new Exception("Debe seleccionar un cliente y un evento existentes.");
                 }
-                Contratacion unaContratacion = new Contratacion(int.Parse(id), DateTime.Parse(Request.Form["fecha"]), unCliente, unEvento, DateTime.Parse(Request.Form["fechaInicio"]), DateTime.Parse(Request.Form["fechaFin"]), estadoSolicitud, new List<LineaContratacion>(unaControladora.ListarLineasContratacion()), Total, Observaciones);
-                if (!unaControladora.AltaContratacion(unaContratacion))
+                Contratacion.Cliente = unCliente;
+                Contratacion.Evento = unEvento;
+                Contratacion.LineasContratacion = new List<LineaContratacion>(unaControladora.ListarLineasContratacion());
+                Contratacion.Total = Total;
+                if (!unaControladora.AltaContratacion(Contratacion))
                 {
                     throw new Exception("Ya existe una contratación con ese ID.");
                 }

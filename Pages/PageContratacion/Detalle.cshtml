@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageContratacion.DetalleModel
 @{
     ViewData["Title"] = "Detalle de contratación";
@@ -17,11 +17,11 @@
             <dt class="col-sm-3">Fecha de contratación</dt><dd class="col-sm-9">@Model.registro.Fecha.ToShortDateString()</dd>
             <dt class="col-sm-3">Cliente</dt><dd class="col-sm-9">@Model.registro.Cliente.Nombre</dd>
             <dt class="col-sm-3">Evento</dt><dd class="col-sm-9">@Model.registro.Evento.Nombre</dd>
+            <dt class="col-sm-3">Tipo de evento</dt><dd class="col-sm-9">@Model.registro.Evento.Tipo</dd>
             <dt class="col-sm-3">Fecha del evento</dt><dd class="col-sm-9">@Model.registro.Evento.Fecha.ToShortDateString()</dd>
             <dt class="col-sm-3">Inicio del alquiler</dt><dd class="col-sm-9">@Model.registro.FechaInicio.ToShortDateString()</dd>
             <dt class="col-sm-3">Fin del alquiler</dt><dd class="col-sm-9">@Model.registro.FechaFin.ToShortDateString()</dd>
             <dt class="col-sm-3">Estado de la solicitud</dt><dd class="col-sm-9">@Model.registro.EstadoSolicitud</dd>
-            <dt class="col-sm-3">Observaciones</dt><dd class="col-sm-9">@Model.registro.Observaciones</dd>
         </dl>
         <table class="table text-center">
             <thead><tr><th>Equipamiento</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead>

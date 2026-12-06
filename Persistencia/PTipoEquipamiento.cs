@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using Alquiler_Eventos.Dominio;
 
 namespace Alquiler_Eventos.Persistencia
@@ -29,6 +29,16 @@ namespace Alquiler_Eventos.Persistencia
             return lista;
         }
 
+        public int ProximoId()
+        {
+            string sql = "SELECT (ISNULL(MAX(id),0)+1) FROM TipoEquipamiento";
+            DataSet datos = Conexion.Consultar(sql);
+            DataRowCollection filas = datos.Tables[0].Rows;
+            var campo = filas[0];
+            int Id = int.Parse(campo[0].ToString());
+            return Id;
+        }
+
         public bool Alta(TipoEquipamiento unTipoEquipamiento)
         {
             int Individualizado = 0;
@@ -37,7 +47,7 @@ namespace Alquiler_Eventos.Persistencia
                 Individualizado = 1;
             }
             string sql = "INSERT INTO TipoEquipamiento (Id, Nombre, Descripcion, Caracteristicas, Individualizado, CantidadDisponible, PrecioAlquiler) "
-                + "VALUES (" + unTipoEquipamiento.Id + ", '" + Conexion.TextoSQL(unTipoEquipamiento.Nombre) + "', '" + Conexion.TextoSQL(unTipoEquipamiento.Descripcion) + "', '" + Conexion.TextoSQL(unTipoEquipamiento.Caracteristicas) + "', " + Individualizado + ", " + unTipoEquipamiento.CantidadDisponible + ", " + Conexion.NumeroSQL(unTipoEquipamiento.PrecioAlquiler) + ")";
+                + "VALUES (" + unTipoEquipamiento.Id + ", '" + unTipoEquipamiento.Nombre + "', '" + unTipoEquipamiento.Descripcion + "', '" + unTipoEquipamiento.Caracteristicas + "', " + Individualizado + ", " + unTipoEquipamiento.CantidadDisponible + ", " + unTipoEquipamiento.PrecioAlquiler + ")";
             return Conexion.Ejecutar(sql);
         }
 
@@ -54,7 +64,7 @@ namespace Alquiler_Eventos.Persistencia
             {
                 Individualizado = 1;
             }
-            string sql = "UPDATE TipoEquipamiento SET Nombre = '" + Conexion.TextoSQL(pNombre) + "', Descripcion = '" + Conexion.TextoSQL(pDescripcion) + "', Caracteristicas = '" + Conexion.TextoSQL(pCaracteristicas) + "', Individualizado = " + Individualizado + ", CantidadDisponible = " + pCantidadDisponible + ", PrecioAlquiler = " + Conexion.NumeroSQL(pPrecioAlquiler) + " "
+            string sql = "UPDATE TipoEquipamiento SET Nombre = '" + pNombre + "', Descripcion = '" + pDescripcion + "', Caracteristicas = '" + pCaracteristicas + "', Individualizado = " + Individualizado + ", CantidadDisponible = " + pCantidadDisponible + ", PrecioAlquiler = " + pPrecioAlquiler + " "
                 + "WHERE Id = " + pId.ToString();
             return Conexion.Ejecutar(sql);
         }

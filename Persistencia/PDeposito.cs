@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using Alquiler_Eventos.Dominio;
 
 namespace Alquiler_Eventos.Persistencia
@@ -26,10 +26,20 @@ namespace Alquiler_Eventos.Persistencia
             return lista;
         }
 
+        public int ProximoId()
+        {
+            string sql = "SELECT (ISNULL(MAX(id),0)+1) FROM Deposito";
+            DataSet datos = Conexion.Consultar(sql);
+            DataRowCollection filas = datos.Tables[0].Rows;
+            var campo = filas[0];
+            int Id = int.Parse(campo[0].ToString());
+            return Id;
+        }
+
         public bool Alta(Deposito unDeposito)
         {
             string sql = "INSERT INTO Deposito (Id, Nombre, Direccion, Descripcion) "
-                + "VALUES (" + unDeposito.Id + ", '" + Conexion.TextoSQL(unDeposito.Nombre) + "', '" + Conexion.TextoSQL(unDeposito.Direccion) + "', '" + Conexion.TextoSQL(unDeposito.Descripcion) + "')";
+                + "VALUES (" + unDeposito.Id + ", '" + unDeposito.Nombre + "', '" + unDeposito.Direccion + "', '" + unDeposito.Descripcion + "')";
             return Conexion.Ejecutar(sql);
         }
 
@@ -41,7 +51,7 @@ namespace Alquiler_Eventos.Persistencia
 
         public bool Modificar(int pId, string pNombre, string pDireccion, string pDescripcion)
         {
-            string sql = "UPDATE Deposito SET Nombre = '" + Conexion.TextoSQL(pNombre) + "', Direccion = '" + Conexion.TextoSQL(pDireccion) + "', Descripcion = '" + Conexion.TextoSQL(pDescripcion) + "' "
+            string sql = "UPDATE Deposito SET Nombre = '" + pNombre + "', Direccion = '" + pDireccion + "', Descripcion = '" + pDescripcion + "' "
                 + "WHERE Id = " + pId.ToString();
             return Conexion.Ejecutar(sql);
         }

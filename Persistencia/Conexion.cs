@@ -1,4 +1,4 @@
-﻿
+
 using Microsoft.Data.SqlClient;
 using System.Data;
 
@@ -47,41 +47,6 @@ namespace Alquiler_Eventos.Persistencia
             {
                 throw new Exception("Error en la conexion SQL : " + sql, e);
             }
-        }
-        public string TextoSQL(string pTexto)
-        {
-            string Texto = "";
-            if (pTexto != null)
-            {
-                foreach (var Caracter in pTexto)
-                {
-                    if (Caracter.ToString() == "'")
-                    {
-                        Texto += "''";
-                    }
-                    else
-                    {
-                        Texto += Caracter;
-                    }
-                }
-            }
-            return Texto;
-        }
-        public string NumeroSQL(double pNumero)
-        {
-            string Numero = "";
-            foreach (var Caracter in pNumero.ToString())
-            {
-                if (Caracter.ToString() == ",")
-                {
-                    Numero += ".";
-                }
-                else
-                {
-                    Numero += Caracter;
-                }
-            }
-            return Numero;
         }
     }
 }

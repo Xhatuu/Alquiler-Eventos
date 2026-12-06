@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageCliente.ModificarModel
 @{
     ViewData["Title"] = "Modificar Cliente";
@@ -13,15 +13,15 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="id">ID:</label>
-                    <input class="form-control" type="text" name="id" id="id" readonly asp-for="id"/>
+                    <input class="form-control" type="text" name="id" id="id" readonly value="@Model.cliente.Id"/>
                 </div>
                 <div class="form-group">
                     <label for="nombre">Nombre:</label>
-                    <input class="form-control" type="text" name="nombre" id="nombre" asp-for="nombre" />
+                    <input class="form-control" type="text" name="nombre" id="nombre" value="@Model.cliente.Nombre" />
                 </div>
                 <div class="form-group">
                     <label for="tipo">Tipo:</label>
-                    <select class="form-control" name="tipo" id="tipo" asp-for="tipo">
+                    <select class="form-control" name="tipo" id="tipo" asp-for="cliente.Tipo">
                         <option value="">Seleccione un tipo</option>
                         <option value="Particular">Particular</option>
                         <option value="Empresa">Empresa</option>
@@ -30,23 +30,30 @@
                 </div>
                 <div class="form-group">
                     <label for="documento">Documento:</label>
-                    <input class="form-control" type="text" name="documento" id="documento" asp-for="documento" />
+                    <input class="form-control" type="text" name="documento" id="documento" value="@Model.cliente.Documento" />
                 </div>
                 <div class="form-group">
                     <label for="direccion">Dirección:</label>
-                    <input class="form-control" type="text" name="direccion" id="direccion" asp-for="direccion" />
+                    <input class="form-control" type="text" name="direccion" id="direccion" value="@Model.cliente.Direccion" />
                 </div>
                 <div class="form-group">
                     <label for="telefono">Teléfono:</label>
-                    <input class="form-control" type="text" name="telefono" id="telefono" asp-for="telefono" />
+                    <input class="form-control" type="text" name="telefono" id="telefono" value="@Model.cliente.Telefono" />
                 </div>
                 <div class="form-group">
                     <label for="email">Email:</label>
-                    <input class="form-control" type="text" name="email" id="email" asp-for="email" />
+                    <input class="form-control" type="text" name="email" id="email" value="@Model.cliente.Email" />
                 </div>
                 <div class="form-group">
                      <label for="activo">Activo:</label>
-                     <input class="form-check-input" type="checkbox" name="activo" id="activo" asp-for="activo" />
+                     @if (Model.cliente.Activo)
+                    {
+                        <input class="form-check-input" type="checkbox" name="activo" id="activo" value="true" checked />
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="checkbox" name="activo" id="activo" value="true" />
+                    }
                 </div>
             </div>
         </div>
@@ -61,6 +68,7 @@
     }
     else
     {
+        <div class="alert alert-danger" role="alert">El Cliente no existe</div>
         <a class="btn btn-warning" asp-page="./Listar">Volver</a>
     }
 

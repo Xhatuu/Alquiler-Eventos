@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageCliente.ListarModel
 @{
     ViewData["Title"] = "Listado de Clientes";
@@ -22,9 +22,7 @@
                 <th>Nombre</th>
                 <th>Tipo</th>
                 <th>Documento</th>
-                <th>Dirección</th>
-                <th>Teléfono</th>
-                <th>Email</th>
+                <th>Contacto</th>
                 <th>Activo</th>
                 <th>Acciones</th>
             </tr>
@@ -39,10 +37,8 @@
                         <td>@unCli.Nombre</td>
                         <td>@unCli.Tipo</td>
                         <td>@unCli.Documento</td>
-                        <td>@unCli.Direccion</td>
-                        <td>@unCli.Telefono</td>
-                        <td>@unCli.Email</td>
-                        <td>@unCli.Activo</td>
+                        <td>@unCli.Telefono<br />@unCli.Email</td>
+                        <td>@if (unCli.Activo) { <span>Sí</span> } else { <span>No</span> }</td>
                         <td>
                             <div>
                                 <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unCli.Id">
@@ -59,7 +55,7 @@
             else
             {
                 <tr>
-                    <td colspan="9" class="text-center">
+                    <td colspan="7" class="text-center">
                         No hay Clientes ingresados
                     </td>
                 </tr>

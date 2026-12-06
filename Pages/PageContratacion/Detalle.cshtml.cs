@@ -1,4 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
+using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -8,7 +8,7 @@ namespace Alquiler_Eventos.Pages.PageContratacion
     {
         public Contratacion registro { get; set; } = new Contratacion();
         public string Mensaje { get; set; } = "";
-        [BindProperty] public string estadoSolicitud { get; set; } = "";
+        public string estadoSolicitud { get; set; } = "";
 
         public void OnGet(int id)
         {
@@ -32,9 +32,18 @@ namespace Alquiler_Eventos.Pages.PageContratacion
         {
             try
             {
-                if (!int.TryParse(Request.Form["id"], out _) || int.Parse(Request.Form["id"]) <= 0)
+                estadoSolicitud = Request.Form["estadoSolicitud"].ToString();
+                if (Request.Form["id"] == "")
+                {
+                    throw new Exception("Debe ingresar el ID.");
+                }
+                if (!int.TryParse(Request.Form["id"], out _))
                 {
                     throw new Exception("Debe seleccionar una contratación válida.");
+                }
+                if (Request.Form["estadoSolicitud"] == "")
+                {
+                    throw new Exception("Debe ingresar el estado de la solicitud.");
                 }
                 int Id = int.Parse(Request.Form["id"]);
                 Controladora unaControladora = new Controladora();

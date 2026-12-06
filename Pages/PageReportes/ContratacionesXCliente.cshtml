@@ -1,0 +1,65 @@
+@page
+@model Alquiler_Eventos.Pages.PageReportes.ContratacionesXClienteModel
+@{
+    ViewData["Title"] = "Contrataciones por cliente";
+}
+<h1 class="display-4 text-center">Contrataciones por cliente</h1>
+<hr />
+<p>Se consideran las contrataciones aprobadas cuya fecha de contratación está dentro del período seleccionado.</p>
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+}
+<form method="post">
+    <div class="row">
+        <div class="col-sm-3">
+            <label for="idCliente">Cliente:</label>
+            <select class="form-control" id="idCliente" asp-for="idCliente">
+                <option value="">Seleccione un cliente</option>
+                @foreach (Dominio.Cliente unCliente in Model.Clientes)
+                {
+                    <option value="@unCliente.Id">@unCliente.Nombre</option>
+                }
+            </select>
+        </div>
+        <div class="col-sm-3">
+            <label for="fechaDesde">Desde:</label>
+            <input class="form-control" type="date" id="fechaDesde" asp-for="fechaDesde" />
+        </div>
+        <div class="col-sm-3">
+            <label for="fechaHasta">Hasta:</label>
+            <input class="form-control" type="date" id="fechaHasta" asp-for="fechaHasta" />
+        </div>
+        <div class="col-sm-3 mt-4">
+            <button class="btn btn-success" type="submit" asp-page-handler="Listar">Listar</button>
+        </div>
+    </div>
+</form>
+@if (Model.Consultado)
+{
+<hr />
+<table class="table text-center">
+    <thead><tr><th>ID</th><th>Fecha de contratación</th><th>Cliente</th><th>Evento</th><th>Importe</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @if (Model.Contrataciones != null && Model.Contrataciones.Any())
+    {
+        @foreach (Dominio.Contratacion unaContratacion in Model.Contrataciones)
+        {
+            <tr>
+                <td>@unaContratacion.Id</td><td>@unaContratacion.Fecha.ToShortDateString()</td>
+                <td>@unaContratacion.Cliente.Nombre</td><td>@unaContratacion.Evento.Nombre</td><td>@unaContratacion.Total</td>
+                <td><a class="btn btn-primary" asp-page="/PageContratacion/Detalle" asp-route-id="@unaContratacion.Id">Detalle</a></td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr><td colspan="6">No hay contrataciones para el período seleccionado.</td></tr>
+    }
+    </tbody>
+</table>
+@if (Model.Contrataciones != null)
+{
+    <p>Cantidad de contrataciones: <strong>@Model.Contrataciones.Count</strong>. Importe total: <strong>@Model.TotalCliente</strong>.</p>
+}
+}

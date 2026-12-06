@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Alquiler_Eventos.Dominio;
 
@@ -39,11 +39,9 @@ namespace Alquiler_Eventos.Pages.PageCliente
                     throw new Exception("El ID del Cliente debe ser un numero");
                 }
                 int Id = int.Parse(Request.Form["id"]);
-                if (Id <= 0)
-                {
-                    throw new Exception("El ID del Cliente debe ser mayor que cero");
-                }
+
                 Controladora unaControladora = new Controladora();
+                cliente = unaControladora.BuscarCliente(Id);
                 if (!unaControladora.BajaCliente(Id))
                 {
                     throw new Exception("El Cliente no existe");

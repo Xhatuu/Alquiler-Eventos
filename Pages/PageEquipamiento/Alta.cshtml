@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageEquipamiento.AltaModel
 @{
     ViewData["Title"] = "Agregar equipamiento";
@@ -14,7 +14,7 @@
         <div class="row"><div class="col-sm-6">
             <div class="form-group">
                 <label for="id">ID:</label>
-                <input class="form-control" type="text" id="id" name="id" asp-for="id" />
+                <input class="form-control" type="text" id="id" name="id" asp-for="id" readonly />
             </div>
             <div class="form-group">
                 <label for="codigo">Código:</label>
@@ -22,7 +22,15 @@
             </div>
             <div class="form-group">
                 <label for="estado">Estado:</label>
-                <input class="form-control" type="text" id="estado" name="estado" asp-for="estado" />
+                <select class="form-control" id="estado" name="estado" asp-for="estado">
+                    <option value="">Seleccione un estado</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Reservado">Reservado</option>
+                    <option value="En preparación">En preparación</option>
+                    <option value="Alquilado">Alquilado</option>
+                    <option value="En mantenimiento">En mantenimiento</option>
+                    <option value="Fuera de servicio">Fuera de servicio</option>
+                </select>
             </div>
             <div class="form-group">
                 <label for="idDeposito">Depósito:</label>
@@ -45,8 +53,9 @@
                 </select>
             </div>
             <div class="form-group">
-                <label for="observaciones">Observaciones:</label>
-                <input class="form-control" type="text" id="observaciones" name="observaciones" asp-for="observaciones" />
+                <label for="cantidad">Cantidad en este depósito:</label>
+                <input class="form-control" type="text" id="cantidad" name="cantidad" asp-for="cantidad" />
+                <small>Para una unidad individualizada ingrese 1. Para un lote ingrese la cantidad que queda en este depósito.</small>
             </div>
         </div></div>
         <hr />

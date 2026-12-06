@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageEquipamiento.ModificarModel
 @{
     ViewData["Title"] = "Modificar equipamiento";
@@ -16,19 +16,27 @@
         <div class="row"><div class="col-sm-6">
             <div class="form-group">
                 <label for="id">ID:</label>
-                <input class="form-control" type="text" id="id" name="id" asp-for="id" readonly />
+                <input class="form-control" type="text" id="id" name="id" value="@Model.registro.Id" readonly />
             </div>
             <div class="form-group">
                 <label for="codigo">Código:</label>
-                <input class="form-control" type="text" id="codigo" name="codigo" asp-for="codigo" />
+                <input class="form-control" type="text" id="codigo" name="codigo" value="@Model.registro.Codigo" />
             </div>
             <div class="form-group">
                 <label for="estado">Estado:</label>
-                <input class="form-control" type="text" id="estado" name="estado" asp-for="estado" />
+                <select class="form-control" id="estado" name="estado" asp-for="registro.Estado">
+                    <option value="">Seleccione un estado</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Reservado">Reservado</option>
+                    <option value="En preparación">En preparación</option>
+                    <option value="Alquilado">Alquilado</option>
+                    <option value="En mantenimiento">En mantenimiento</option>
+                    <option value="Fuera de servicio">Fuera de servicio</option>
+                </select>
             </div>
             <div class="form-group">
                 <label for="idDeposito">Depósito:</label>
-                <select class="form-control" id="idDeposito" name="idDeposito" asp-for="idDeposito">
+                <select class="form-control" id="idDeposito" name="idDeposito" asp-for="registro.Deposito.Id">
                     <option value="">Seleccione un depósito</option>
                     @foreach (Dominio.Deposito unRegistro in Model.Depositos)
                     {
@@ -38,7 +46,7 @@
             </div>
             <div class="form-group">
                 <label for="idTipoEquipamiento">Tipo de equipamiento:</label>
-                <select class="form-control" id="idTipoEquipamiento" name="idTipoEquipamiento" asp-for="idTipoEquipamiento">
+                <select class="form-control" id="idTipoEquipamiento" name="idTipoEquipamiento" asp-for="registro.TipoEquipamiento.Id">
                     <option value="">Seleccione un tipo de equipamiento</option>
                     @foreach (Dominio.TipoEquipamiento unRegistro in Model.TiposEquipamiento)
                     {
@@ -47,8 +55,9 @@
                 </select>
             </div>
             <div class="form-group">
-                <label for="observaciones">Observaciones:</label>
-                <input class="form-control" type="text" id="observaciones" name="observaciones" asp-for="observaciones" />
+                <label for="cantidad">Cantidad en este depósito:</label>
+                <input class="form-control" type="text" id="cantidad" name="cantidad" value="@Model.registro.Cantidad" />
+                <small>Para una unidad individualizada ingrese 1. Para un lote ingrese la cantidad que queda en este depósito.</small>
             </div>
         </div></div>
         <hr />
@@ -58,6 +67,7 @@
     }
     else
     {
+        <div class="alert alert-danger" role="alert">El registro no existe.</div>
         <a class="btn btn-warning" asp-page="./Listar">Volver</a>
     }
 </div>

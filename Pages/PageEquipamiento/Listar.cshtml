@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageEquipamiento.ListarModel
 @{
     ViewData["Title"] = "Listado de equipamientos";
@@ -18,7 +18,7 @@
             <th>Estado</th>
             <th>Depósito</th>
             <th>Tipo de equipamiento</th>
-            <th>Observaciones</th>
+            <th>Cantidad</th>
             <th>Acciones</th>
         </tr></thead>
         <tbody>
@@ -32,7 +32,7 @@
                     <td>@unRegistro.Estado</td>
                     <td>@unRegistro.Deposito.Nombre</td>
                     <td>@unRegistro.TipoEquipamiento.Nombre</td>
-                    <td>@unRegistro.Observaciones</td>
+                    <td>@unRegistro.Cantidad</td>
                     <td>
                         <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unRegistro.Id">Modificar</a>
                         <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unRegistro.Id">Eliminar</a>

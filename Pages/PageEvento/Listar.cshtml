@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageEvento.ListarModel
 @{
     ViewData["Title"] = "Listado de eventos";
@@ -13,25 +13,28 @@
     <a class="btn btn-success" asp-page="./Alta">Agregar</a>
     <table class="table text-center">
         <thead><tr>
-            <th>ID</th><th>Nombre</th><th>Fecha</th><th>Ubicación</th>
+            <th>ID</th><th>Nombre</th><th>Tipo</th><th>Fecha</th><th>Ubicación</th>
             <th>Inicio</th><th>Fin</th><th>Asistentes</th><th>Acciones</th>
         </tr></thead>
         <tbody>
-        @foreach (Dominio.Evento unEvento in Model.Registros)
+        @if (Model.Registros != null && Model.Registros.Any())
         {
-            <tr>
-                <td>@unEvento.Id</td><td>@unEvento.Nombre</td>
-                <td>@unEvento.Fecha.ToShortDateString()</td><td>@unEvento.Ubicacion</td>
-                <td>@unEvento.HoraInicio</td><td>@unEvento.HoraFin</td><td>@unEvento.CantAsistentes</td>
-                <td>
-                    <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unEvento.Id">Modificar</a>
-                    <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unEvento.Id">Eliminar</a>
-                </td>
-            </tr>
+            @foreach (Dominio.Evento unEvento in Model.Registros)
+            {
+                <tr>
+                    <td>@unEvento.Id</td><td>@unEvento.Nombre</td><td>@unEvento.Tipo</td>
+                    <td>@unEvento.Fecha.ToShortDateString()</td><td>@unEvento.Ubicacion</td>
+                    <td>@unEvento.HoraInicio</td><td>@unEvento.HoraFin</td><td>@unEvento.CantAsistentes</td>
+                    <td>
+                        <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unEvento.Id">Modificar</a>
+                        <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unEvento.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
         }
-        @if (Model.Registros.Count == 0)
+        else
         {
-            <tr><td colspan="8">No hay eventos ingresados.</td></tr>
+            <tr><td colspan="9">No hay eventos ingresados.</td></tr>
         }
         </tbody>
     </table>

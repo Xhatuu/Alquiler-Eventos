@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using Alquiler_Eventos.Dominio;
 
 namespace Alquiler_Eventos.Persistencia
@@ -30,6 +30,16 @@ namespace Alquiler_Eventos.Persistencia
             return lista;
         }
 
+        public int ProximoId()
+        {
+            string sql = "SELECT (ISNULL(MAX(id),0)+1) FROM cliente";
+            DataSet datos = Conexion.Consultar(sql);
+            DataRowCollection filas = datos.Tables[0].Rows;
+            var campo = filas[0];
+            int Id = int.Parse(campo[0].ToString());
+            return Id;
+        }
+
         public bool Alta(Cliente unCliente)
         {
             int Activo = 0;
@@ -38,7 +48,7 @@ namespace Alquiler_Eventos.Persistencia
                 Activo = 1;
             }
             string sql = "INSERT INTO Cliente (Id, Nombre, Tipo, Documento, Direccion, Telefono, Email, Activo) "
-                + "VALUES (" + unCliente.Id + ", '" + Conexion.TextoSQL(unCliente.Nombre) + "', '" + Conexion.TextoSQL(unCliente.Tipo) + "', '" + Conexion.TextoSQL(unCliente.Documento) + "', '" + Conexion.TextoSQL(unCliente.Direccion) + "', '" + Conexion.TextoSQL(unCliente.Telefono) + "', '" + Conexion.TextoSQL(unCliente.Email) + "', " + Activo + ")";
+                + "VALUES (" + unCliente.Id + ", '" + unCliente.Nombre + "', '" + unCliente.Tipo + "', '" + unCliente.Documento + "', '" + unCliente.Direccion + "', '" + unCliente.Telefono + "', '" + unCliente.Email + "', " + Activo + ")";
             return Conexion.Ejecutar(sql);
         }
 
@@ -55,7 +65,7 @@ namespace Alquiler_Eventos.Persistencia
             {
                 Activo = 1;
             }
-            string sql = "UPDATE Cliente SET Nombre = '" + Conexion.TextoSQL(pNombre) + "', Tipo = '" + Conexion.TextoSQL(pTipo) + "', Documento = '" + Conexion.TextoSQL(pDocumento) + "', Direccion = '" + Conexion.TextoSQL(pDireccion) + "', Telefono = '" + Conexion.TextoSQL(pTelefono) + "', Email = '" + Conexion.TextoSQL(pEmail) + "', Activo = " + Activo + " "
+            string sql = "UPDATE Cliente SET Nombre = '" + pNombre + "', Tipo = '" + pTipo + "', Documento = '" + pDocumento + "', Direccion = '" + pDireccion + "', Telefono = '" + pTelefono + "', Email = '" + pEmail + "', Activo = " + Activo + " "
                 + "WHERE Id = " + pId.ToString();
             return Conexion.Ejecutar(sql);
         }

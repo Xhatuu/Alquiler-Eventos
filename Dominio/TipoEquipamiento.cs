@@ -1,5 +1,3 @@
-﻿using System.Reflection.PortableExecutable;
-
 namespace Alquiler_Eventos.Dominio
 {
     public class TipoEquipamiento

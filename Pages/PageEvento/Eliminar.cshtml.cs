@@ -1,4 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
+using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -30,9 +30,13 @@ namespace Alquiler_Eventos.Pages.PageEvento
         {
             try
             {
-                if (!int.TryParse(Request.Form["id"], out _) || int.Parse(Request.Form["id"]) <= 0)
+                if (Request.Form["id"] == "")
                 {
-                    throw new Exception("Debe ingresar un ID numérico mayor que cero.");
+                    throw new Exception("Debe ingresar el ID.");
+                }
+                if (!int.TryParse(Request.Form["id"], out _))
+                {
+                    throw new Exception("El ID debe ser un numero.");
                 }
                 Controladora unaControladora = new Controladora();
                 registro = unaControladora.BuscarEvento(int.Parse(Request.Form["id"]));

@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageDeposito.ModificarModel
 @{
     ViewData["Title"] = "Modificar depósito";
@@ -16,19 +16,15 @@
         <div class="row"><div class="col-sm-6">
             <div class="form-group">
                 <label for="id">ID:</label>
-                <input class="form-control" type="text" id="id" name="id" asp-for="id" readonly />
+                <input class="form-control" type="text" id="id" name="id" value="@Model.registro.Id" readonly />
             </div>
             <div class="form-group">
                 <label for="nombre">Nombre:</label>
-                <input class="form-control" type="text" id="nombre" name="nombre" asp-for="nombre" />
+                <input class="form-control" type="text" id="nombre" name="nombre" value="@Model.registro.Nombre" />
             </div>
             <div class="form-group">
                 <label for="direccion">Dirección:</label>
-                <input class="form-control" type="text" id="direccion" name="direccion" asp-for="direccion" />
-            </div>
-            <div class="form-group">
-                <label for="descripcion">Descripción:</label>
-                <input class="form-control" type="text" id="descripcion" name="descripcion" asp-for="descripcion" />
+                <input class="form-control" type="text" id="direccion" name="direccion" value="@Model.registro.Direccion" />
             </div>
         </div></div>
         <hr />
@@ -38,6 +34,7 @@
     }
     else
     {
+        <div class="alert alert-danger" role="alert">El registro no existe.</div>
         <a class="btn btn-warning" asp-page="./Listar">Volver</a>
     }
 </div>

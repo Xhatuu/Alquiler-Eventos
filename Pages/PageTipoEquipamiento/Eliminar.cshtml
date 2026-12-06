@@ -1,0 +1,20 @@
+@page
+@model Alquiler_Eventos.Pages.PageTipoEquipamiento.EliminarModel
+@{
+    ViewData["Title"] = "Eliminar tipo de equipamiento";
+}
+<h1 class="display-4 text-center">Eliminar tipo de equipamiento</h1>
+<hr />
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+}
+@if (Model.registro != null && Model.registro.Id > 0)
+{
+    <p>¿Desea eliminar el tipo @Model.registro.Nombre?</p>
+    <form method="post">
+        <input type="hidden" name="id" value="@Model.registro.Id" />
+        <button class="btn btn-danger" type="submit" asp-page-handler="Eliminar">Eliminar</button>
+    </form>
+}
+<a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>

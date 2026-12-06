@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using Alquiler_Eventos.Dominio;
 
 namespace Alquiler_Eventos.Persistencia
@@ -22,17 +22,28 @@ namespace Alquiler_Eventos.Persistencia
                     fila[3].ToString(),
                     fila[4].ToString(),
                     fila[5].ToString(),
-                    int.Parse(fila[6].ToString())
+                    int.Parse(fila[6].ToString()),
+                    fila["Tipo"].ToString()
                     );
                 lista.Add(unEvento);
             }
             return lista;
         }
 
+        public int ProximoId()
+        {
+            string sql = "SELECT (ISNULL(MAX(id),0)+1) FROM Evento";
+            DataSet datos = Conexion.Consultar(sql);
+            DataRowCollection filas = datos.Tables[0].Rows;
+            var campo = filas[0];
+            int Id = int.Parse(campo[0].ToString());
+            return Id;
+        }
+
         public bool Alta(Evento unEvento)
         {
-            string sql = "INSERT INTO Evento (Id, Nombre, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes) "
-                + "VALUES (" + unEvento.Id + ", '" + Conexion.TextoSQL(unEvento.Nombre) + "', '" + unEvento.Fecha.ToShortDateString() + "', '" + Conexion.TextoSQL(unEvento.Ubicacion) + "', '" + unEvento.HoraInicio.ToString() + "', '" + unEvento.HoraFin.ToString() + "', " + unEvento.CantAsistentes + ")";
+            string sql = "INSERT INTO Evento (Id, Nombre, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes, Tipo) "
+                + "VALUES (" + unEvento.Id + ", '" + unEvento.Nombre + "', '" + unEvento.Fecha.ToShortDateString() + "', '" + unEvento.Ubicacion + "', '" + unEvento.HoraInicio.ToString() + "', '" + unEvento.HoraFin.ToString() + "', " + unEvento.CantAsistentes + ", '" + unEvento.Tipo + "')";
             return Conexion.Ejecutar(sql);
         }
 
@@ -42,9 +53,9 @@ namespace Alquiler_Eventos.Persistencia
             return Conexion.Ejecutar(sql);
         }
 
-        public bool Modificar(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes)
+        public bool Modificar(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes, string pTipo)
         {
-            string sql = "UPDATE Evento SET Nombre = '" + Conexion.TextoSQL(pNombre) + "', Fecha = '" + pFecha.ToShortDateString() + "', Ubicacion = '" + Conexion.TextoSQL(pUbicacion) + "', HoraInicio = '" + pHoraInicio.ToString() + "', HoraFin = '" + pHoraFin.ToString() + "', CantAsistentes = " + pCantAsistentes + " "
+            string sql = "UPDATE Evento SET Nombre = '" + pNombre + "', Fecha = '" + pFecha.ToShortDateString() + "', Ubicacion = '" + pUbicacion + "', HoraInicio = '" + pHoraInicio.ToString() + "', HoraFin = '" + pHoraFin.ToString() + "', CantAsistentes = " + pCantAsistentes + ", Tipo = '" + pTipo + "' "
                 + "WHERE Id = " + pId.ToString();
             return Conexion.Ejecutar(sql);
         }

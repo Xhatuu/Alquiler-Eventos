@@ -1,4 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
+using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -7,13 +7,12 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
     public class AltaModel : PageModel
     {
         public string Mensaje { get; set; } = "";
-        [BindProperty] public string id { get; set; } = "";
-        [BindProperty] public string codigo { get; set; } = "";
-        [BindProperty] public string estado { get; set; } = "";
-        [BindProperty] public string idDeposito { get; set; } = "";
-        [BindProperty] public string idTipoEquipamiento { get; set; } = "";
-        [BindProperty] public string observaciones { get; set; } = "";
-        public Equipamiento registro { get; set; } = new Equipamiento();
+        public int id { get; set; } = 0;
+        public string cantidad { get; set; } = "1";
+        public string codigo { get; set; } = "";
+        public string estado { get; set; } = "";
+        public string idDeposito { get; set; } = "";
+        public string idTipoEquipamiento { get; set; } = "";
         public List<Deposito> Depositos { get; set; } = new List<Deposito>();
         public List<TipoEquipamiento> TiposEquipamiento { get; set; } = new List<TipoEquipamiento>();
         private void CargarDatos()
@@ -26,7 +25,24 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
         {
             try
             {
+                Controladora unaControladora = new Controladora();
+                id = unaControladora.ProximoIdEquipamiento();
                 CargarDatos();
+                if (Depositos != null && Depositos.Any())
+                {
+                    if (TiposEquipamiento != null && TiposEquipamiento.Any())
+                    {
+                        Mensaje = "";
+                    }
+                    else
+                    {
+                        Mensaje = "Debe cargar un tipo de equipamiento.";
+                    }
+                }
+                else
+                {
+                    Mensaje = "Debe cargar un depósito.";
+                }
             }
             catch (Exception Error)
             {
@@ -37,35 +53,32 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
         {
             try
             {
-                CargarDatos();
+                cantidad = Request.Form["cantidad"].ToString();
+                codigo = Request.Form["codigo"].ToString();
+                estado = Request.Form["estado"].ToString();
+                idDeposito = Request.Form["idDeposito"].ToString();
+                idTipoEquipamiento = Request.Form["idTipoEquipamiento"].ToString();
                 if (Request.Form["id"] == "")
                 {
-                    throw new Exception("Debe ingresar id.");
+                    throw new Exception("Debe ingresar el ID.");
                 }
                 if (!int.TryParse(Request.Form["id"], out _))
                 {
-                    throw new Exception("El campo id debe ser un numero valido.");
+                    throw new Exception("Debe ingresar un ID numérico válido.");
                 }
-                if (int.Parse(Request.Form["id"]) <= 0)
-                {
-                    throw new Exception("El campo id debe ser mayor que cero.");
-                }
+                id = int.Parse(Request.Form["id"]);
+                CargarDatos();
+
                 if (Request.Form["codigo"] == "")
                 {
                     throw new Exception("Debe ingresar código.");
                 }
-                if (Request.Form["codigo"].ToString().Length > 100)
-                {
-                    throw new Exception("El campo código admite hasta 100 caracteres.");
-                }
+
                 if (Request.Form["estado"] == "")
                 {
                     throw new Exception("Debe ingresar estado.");
                 }
-                if (Request.Form["estado"].ToString().Length > 50)
-                {
-                    throw new Exception("El campo estado admite hasta 50 caracteres.");
-                }
+
                 if (Request.Form["idDeposito"] == "")
                 {
                     throw new Exception("Debe ingresar depósito.");
@@ -90,10 +103,15 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
                 {
                     throw new Exception("El campo tipo de equipamiento debe ser mayor que cero.");
                 }
-                if (Request.Form["observaciones"].ToString().Length > 1000)
+                if (!int.TryParse(Request.Form["cantidad"], out _))
                 {
-                    throw new Exception("El campo observaciones admite hasta 1000 caracteres.");
+                    throw new Exception("Debe ingresar una cantidad mayor que cero.");
                 }
+                if (int.Parse(Request.Form["cantidad"]) <= 0)
+                {
+                    throw new Exception("Debe ingresar una cantidad mayor que cero.");
+                }
+
                 Controladora unaControladora = new Controladora();
                 Deposito unDeposito = unaControladora.BuscarDeposito(int.Parse(Request.Form["idDeposito"]));
                 if (unDeposito == null)
@@ -105,7 +123,7 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
                 {
                     throw new Exception("Debe seleccionar un tipo de equipamiento existente.");
                 }
-                Equipamiento unRegistro = new Equipamiento(int.Parse(Request.Form["id"]), Request.Form["codigo"].ToString(), Request.Form["estado"].ToString(), unDeposito, unTipoEquipamiento, Request.Form["observaciones"].ToString());
+                Equipamiento unRegistro = new Equipamiento(int.Parse(Request.Form["id"]), Request.Form["codigo"].ToString(), Request.Form["estado"].ToString(), unDeposito, unTipoEquipamiento, "", int.Parse(Request.Form["cantidad"]));
                 if (!unaControladora.AltaEquipamiento(unRegistro))
                 {
                     throw new Exception("Ya existe un registro con ese ID.");

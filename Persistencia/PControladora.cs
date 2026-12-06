@@ -1,4 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
+using Alquiler_Eventos.Dominio;
 
 namespace Alquiler_Eventos.Persistencia
 {
@@ -9,6 +9,10 @@ namespace Alquiler_Eventos.Persistencia
         public List<Cliente> ListaClientes()
         {
             return new PCliente().ListaClientes();
+        }
+        public int ProximoClienteId()
+        {
+            return new PCliente().ProximoId();
         }
         public bool AltaCliente(Cliente pCliente)
         {
@@ -30,6 +34,10 @@ namespace Alquiler_Eventos.Persistencia
         {
             return new PDeposito().ListaDepositos();
         }
+        public int ProximoDepositoId()
+        {
+            return new PDeposito().ProximoId();
+        }
         public bool AltaDeposito(Deposito pDeposito)
         {
             return new PDeposito().Alta(pDeposito);
@@ -49,6 +57,10 @@ namespace Alquiler_Eventos.Persistencia
         public List<TipoEquipamiento> ListaTiposEquipamiento()
         {
             return new PTipoEquipamiento().ListaTiposEquipamiento();
+        }
+        public int ProximoTipoEquipamientoId()
+        {
+            return new PTipoEquipamiento().ProximoId();
         }
         public bool AltaTipoEquipamiento(TipoEquipamiento pTipoEquipamiento)
         {
@@ -70,6 +82,10 @@ namespace Alquiler_Eventos.Persistencia
         {
             return new PEquipamiento().ListaEquipamientos();
         }
+        public int ProximoEquipamientoId()
+        {
+            return new PEquipamiento().ProximoId();
+        }
         public bool AltaEquipamiento(Equipamiento pEquipamiento)
         {
             return new PEquipamiento().Alta(pEquipamiento);
@@ -78,9 +94,9 @@ namespace Alquiler_Eventos.Persistencia
         {
             return new PEquipamiento().Baja(pId);
         }
-        public bool ModificarEquipamiento(int pId, string pCodigo, string pEstado, Deposito pDeposito, TipoEquipamiento pTipoEquipamiento, string pObservaciones)
+        public bool ModificarEquipamiento(int pId, string pCodigo, string pEstado, Deposito pDeposito, TipoEquipamiento pTipoEquipamiento, string pObservaciones, int pCantidad)
         {
-            return new PEquipamiento().Modificar(pId, pCodigo, pEstado, pDeposito, pTipoEquipamiento, pObservaciones);
+            return new PEquipamiento().Modificar(pId, pCodigo, pEstado, pDeposito, pTipoEquipamiento, pObservaciones, pCantidad);
         }
         #endregion
 
@@ -91,6 +107,10 @@ namespace Alquiler_Eventos.Persistencia
         {
             return new PEvento().ListaEventos();
         }
+        public int ProximoEventoId()
+        {
+            return new PEvento().ProximoId();
+        }
         public bool AltaEvento(Evento pEvento)
         {
             return new PEvento().Alta(pEvento);
@@ -99,9 +119,9 @@ namespace Alquiler_Eventos.Persistencia
         {
             return new PEvento().Baja(pId);
         }
-        public bool ModificarEvento(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes)
+        public bool ModificarEvento(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes, string pTipo)
         {
-            return new PEvento().Modificar(pId, pNombre, pFecha, pUbicacion, pHoraInicio, pHoraFin, pCantAsistentes);
+            return new PEvento().Modificar(pId, pNombre, pFecha, pUbicacion, pHoraInicio, pHoraFin, pCantAsistentes, pTipo);
         }
         #endregion
 
@@ -110,6 +130,10 @@ namespace Alquiler_Eventos.Persistencia
         public List<Contratacion> ListaContrataciones()
         {
             return new PContratacion().ListaContrataciones();
+        }
+        public int ProximoContratacionId()
+        {
+            return new PContratacion().ProximoId();
         }
         public bool AltaContratacion(Contratacion pContratacion)
         {

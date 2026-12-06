@@ -1,0 +1,51 @@
+@page
+@model Alquiler_Eventos.Pages.PageReportes.EquipamientoMasAlquiladoModel
+@{
+    ViewData["Title"] = "Equipamiento más alquilado";
+}
+<h1 class="display-4 text-center">Equipamiento más alquilado</h1>
+<hr />
+<p>Se consideran las cantidades de las contrataciones aprobadas, filtradas por su fecha de contratación.</p>
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+}
+<form method="post">
+    <div class="row">
+        <div class="col-sm-3">
+            <label for="fechaDesde">Desde:</label>
+            <input class="form-control" type="date" id="fechaDesde" asp-for="fechaDesde" />
+        </div>
+        <div class="col-sm-3">
+            <label for="fechaHasta">Hasta:</label>
+            <input class="form-control" type="date" id="fechaHasta" asp-for="fechaHasta" />
+        </div>
+        <div class="col-sm-3 mt-4">
+            <button class="btn btn-success" type="submit" asp-page-handler="Listar">Listar</button>
+        </div>
+    </div>
+</form>
+@if (Model.Consultado)
+{
+<hr />
+@if (Model.MasAlquilado != "")
+{
+    <p>Tipo con mayor cantidad alquilada: <strong>@Model.MasAlquilado</strong>.</p>
+}
+<table class="table text-center">
+    <thead><tr><th>Tipo de equipamiento</th><th>Unidades alquiladas</th><th>Contrataciones</th></tr></thead>
+    <tbody>
+    @foreach (Dominio.TipoEquipamiento unTipo in Model.Tipos)
+    {
+        @if (Model.CantidadAlquilada(unTipo.Id) > 0)
+        {
+            <tr><td>@unTipo.Nombre</td><td>@Model.CantidadAlquilada(unTipo.Id)</td><td>@Model.CantidadContrataciones(unTipo.Id)</td></tr>
+        }
+    }
+    @if (Model.MasAlquilado == "")
+    {
+        <tr><td colspan="3">No hay equipamiento alquilado para el período seleccionado.</td></tr>
+    }
+    </tbody>
+</table>
+}

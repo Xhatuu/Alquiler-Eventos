@@ -1,4 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
+using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -8,65 +8,94 @@ namespace Alquiler_Eventos.Pages.PageEvento
     {
         public string Mensaje { get; set; } = "";
         public Evento registro { get; set; } = new Evento();
-        [BindProperty] public string id { get; set; } = "";
-        [BindProperty] public string nombre { get; set; } = "";
-        [BindProperty] public DateTime fecha { get; set; } = DateTime.Now;
-        [BindProperty] public string ubicacion { get; set; } = "";
-        [BindProperty] public string horaInicio { get; set; } = "";
-        [BindProperty] public string horaFin { get; set; } = "";
-        [BindProperty] public string cantAsistentes { get; set; } = "";
-
         public void OnGet(int id)
         {
-            try
-            {
-                Controladora unaControladora = new Controladora();
-                registro = unaControladora.BuscarEvento(id);
-                if (registro == null)
-                {
-                    throw new Exception("El evento no existe.");
-                }
-                this.id = registro.Id.ToString();
-                nombre = registro.Nombre;
-                fecha = registro.Fecha;
-                ubicacion = registro.Ubicacion;
-                horaInicio = registro.HoraInicio.ToString();
-                horaFin = registro.HoraFin.ToString();
-                cantAsistentes = registro.CantAsistentes.ToString();
-            }
-            catch (Exception Error)
-            {
-                registro = null;
-                Mensaje = Error.Message;
-            }
+            Controladora unaControladora = new Controladora();
+            registro = unaControladora.BuscarEvento(id);
         }
-
         public IActionResult OnPostModificar()
         {
             try
             {
-                if (!int.TryParse(id, out _) || int.Parse(id) <= 0)
+                if (Request.Form["id"] == "")
                 {
-                    throw new Exception("Debe ingresar un ID numérico mayor que cero.");
+                    throw new Exception("Debe ingresar el ID.");
                 }
-                if (string.IsNullOrEmpty(nombre) || string.IsNullOrEmpty(ubicacion))
+                if (!int.TryParse(Request.Form["id"], out _))
                 {
-                    throw new Exception("Debe ingresar el nombre y la ubicación del evento.");
+                    throw new Exception("El ID debe ser un numero.");
+                }
+                int Id = int.Parse(Request.Form["id"]);
+                Controladora unaControladora = new Controladora();
+                registro = unaControladora.BuscarEvento(Id);
+                if (registro == null)
+                {
+                    throw new Exception("El registro no existe.");
                 }
                 if (Request.Form["fecha"] == "")
                 {
                     throw new Exception("Debe ingresar una fecha válida para el evento.");
                 }
-                if (string.IsNullOrEmpty(horaInicio) || string.IsNullOrEmpty(horaFin))
-                {
-                    throw new Exception("Debe ingresar las horas de inicio y fin del evento.");
-                }
-                if (!int.TryParse(cantAsistentes, out _) || int.Parse(cantAsistentes) <= 0)
+                if (!int.TryParse(Request.Form["cantAsistentes"], out _))
                 {
                     throw new Exception("La cantidad de asistentes debe ser un número mayor que cero.");
                 }
-                Controladora unaControladora = new Controladora();
-                if (!unaControladora.ModificarEvento(int.Parse(id), nombre, DateTime.Parse(Request.Form["fecha"]), ubicacion, horaInicio, horaFin, int.Parse(cantAsistentes)))
+                string Nombre = Request.Form["nombre"];
+                string Tipo = Request.Form["tipo"];
+                string Ubicacion = Request.Form["ubicacion"];
+                string HoraInicio = Request.Form["horaInicio"];
+                string HoraFin = Request.Form["horaFin"];
+                int CantAsistentes = int.Parse(Request.Form["cantAsistentes"]);
+                DateTime Fecha;
+                try
+                {
+                    Fecha = DateTime.Parse(Request.Form["fecha"]);
+                }
+                catch (Exception)
+                {
+                    throw new Exception("Debe ingresar una fecha válida para el evento.");
+                }
+                registro = new Evento(Id, Nombre, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes, Tipo);
+                if (Request.Form["nombre"] == "")
+                {
+                    throw new Exception("Debe ingresar el nombre y la ubicación del evento.");
+                }
+                if (Request.Form["ubicacion"] == "")
+                {
+                    throw new Exception("Debe ingresar el nombre y la ubicación del evento.");
+                }
+                if (Request.Form["horaInicio"] == "")
+                {
+                    throw new Exception("Debe ingresar las horas de inicio y fin del evento.");
+                }
+                if (Request.Form["horaFin"] == "")
+                {
+                    throw new Exception("Debe ingresar las horas de inicio y fin del evento.");
+                }
+                if (Request.Form["tipo"] == "")
+                {
+                    throw new Exception("Debe ingresar el tipo de evento.");
+                }
+                if (CantAsistentes <= 0)
+                {
+                    throw new Exception("La cantidad de asistentes debe ser un número mayor que cero.");
+                }
+                DateTime Inicio;
+                DateTime Fin;
+                try
+                {
+                    Inicio = DateTime.Parse(HoraInicio);
+                    Fin = DateTime.Parse(HoraFin);
+                }
+                catch (Exception)
+                {
+                    throw new Exception("Debe ingresar horas válidas para el evento.");
+                }
+                if (Fin <= Inicio)
+                {
+                    throw new Exception("La hora de fin debe ser posterior a la hora de inicio.");
+                }
+                if (!unaControladora.ModificarEvento(Id, Nombre, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes, Tipo))
                 {
                     throw new Exception("El evento no existe.");
                 }

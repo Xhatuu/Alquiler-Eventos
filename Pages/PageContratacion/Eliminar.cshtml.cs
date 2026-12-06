@@ -1,4 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
+using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -29,7 +29,11 @@ namespace Alquiler_Eventos.Pages.PageContratacion
         {
             try
             {
-                if (!int.TryParse(Request.Form["id"], out _) || int.Parse(Request.Form["id"]) <= 0)
+                if (Request.Form["id"] == "")
+                {
+                    throw new Exception("Debe ingresar el ID.");
+                }
+                if (!int.TryParse(Request.Form["id"], out _))
                 {
                     throw new Exception("Debe seleccionar una contratación válida.");
                 }

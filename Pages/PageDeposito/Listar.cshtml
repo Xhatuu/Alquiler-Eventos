@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageDeposito.ListarModel
 @{
     ViewData["Title"] = "Listado de depósitos";
@@ -16,7 +16,6 @@
             <th>ID</th>
             <th>Nombre</th>
             <th>Dirección</th>
-            <th>Descripción</th>
             <th>Acciones</th>
         </tr></thead>
         <tbody>
@@ -28,7 +27,6 @@
                     <td>@unRegistro.Id</td>
                     <td>@unRegistro.Nombre</td>
                     <td>@unRegistro.Direccion</td>
-                    <td>@unRegistro.Descripcion</td>
                     <td>
                         <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unRegistro.Id">Modificar</a>
                         <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unRegistro.Id">Eliminar</a>
@@ -38,7 +36,7 @@
         }
         else
         {
-            <tr><td colspan="5">No hay registros ingresados.</td></tr>
+            <tr><td colspan="4">No hay registros ingresados.</td></tr>
         }
         </tbody>
     </table>

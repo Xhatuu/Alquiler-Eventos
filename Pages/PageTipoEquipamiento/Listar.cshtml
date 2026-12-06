@@ -1,0 +1,37 @@
+@page
+@model Alquiler_Eventos.Pages.PageTipoEquipamiento.ListarModel
+@{
+    ViewData["Title"] = "Tipos de equipamiento";
+}
+<h1 class="display-4 text-center">Tipos de equipamiento</h1>
+<hr />
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
+}
+<a class="btn btn-success" asp-page="./Alta">Agregar</a>
+<table class="table text-center">
+    <thead><tr><th>ID</th><th>Nombre</th><th>Individualizado</th><th>Cantidad total</th><th>Precio</th><th>Acciones</th></tr></thead>
+    <tbody>
+    @if (Model.Tipos != null && Model.Tipos.Any())
+    {
+        @foreach (Dominio.TipoEquipamiento unTipo in Model.Tipos)
+        {
+            <tr>
+                <td>@unTipo.Id</td><td>@unTipo.Nombre</td>
+                <td>@if (unTipo.Individualizado) { <span>Sí</span> } else { <span>No</span> }</td>
+                <td>@if (!unTipo.Individualizado) { @unTipo.CantidadDisponible } else { <span>-</span> }</td>
+                <td>@unTipo.PrecioAlquiler</td>
+                <td>
+                    <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unTipo.Id">Modificar</a>
+                    <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unTipo.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr><td colspan="6">No hay tipos de equipamiento ingresados.</td></tr>
+    }
+    </tbody>
+</table>

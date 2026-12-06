@@ -1,5 +1,4 @@
-﻿using Alquiler_Eventos.Dominio;
-using Microsoft.AspNetCore.Mvc;
+using Alquiler_Eventos.Dominio;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Alquiler_Eventos.Pages.PageEvento

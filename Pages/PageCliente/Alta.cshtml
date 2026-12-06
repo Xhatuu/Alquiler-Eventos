@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageCliente.AltaModel
 @{
     ViewData["Title"] = "Agregar Cliente";
@@ -11,7 +11,7 @@
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="id">ID:</label>
-                    <input class="form-control" type="text" name="id" id="id" asp-for="id" />
+                    <input class="form-control" type="text" name="id" id="id" asp-for="id" readonly />
                 </div>
                 <div class="form-group">
                     <label for="nombre">Nombre:</label>
@@ -32,7 +32,7 @@
                 </div>
                 <div class="form-group">
                     <label for="direccion">Dirección:</label>
-                    <input class="form-control" type="text" name="direccion" id="direccion" asp-for="direccion"/>
+                    <input class="form-control" type="text" name="direccion" id="direccion" asp-for="direccion" />
                 </div>
                 <div class="form-group">
                     <label for="telefono">Teléfono:</label>
@@ -44,7 +44,14 @@
                 </div>
                 <div class="form-group">
                     <label for="activo">Activo:</label>
-                    <input class="form-check-input" type="checkbox" name="activo" id="activo" asp-for="activo" />
+                    @if (Model.activo)
+                    {
+                        <input class="form-check-input" type="checkbox" name="activo" id="activo" value="true" checked />
+                    }
+                    else
+                    {
+                        <input class="form-check-input" type="checkbox" name="activo" id="activo" value="true" />
+                    }
                 </div>
             </div>
         </div>

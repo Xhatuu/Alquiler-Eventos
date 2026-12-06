@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageContratacion.ListarModel
 @{
     ViewData["Title"] = "Listado de contrataciones";
@@ -17,20 +17,23 @@
             <th>Inicio del alquiler</th><th>Fin del alquiler</th><th>Solicitud</th><th>Total</th><th>Acciones</th>
         </tr></thead>
         <tbody>
-        @foreach (Dominio.Contratacion unaContratacion in Model.Registros)
+        @if (Model.Registros != null && Model.Registros.Any())
         {
-            <tr>
-                <td>@unaContratacion.Id</td><td>@unaContratacion.Fecha.ToShortDateString()</td>
-                <td>@unaContratacion.Cliente.Nombre</td><td>@unaContratacion.Evento.Nombre</td>
-                <td>@unaContratacion.FechaInicio.ToShortDateString()</td><td>@unaContratacion.FechaFin.ToShortDateString()</td>
-                <td>@unaContratacion.EstadoSolicitud</td><td>@unaContratacion.Total</td>
-                <td>
-                    <a class="btn btn-primary" asp-page="./Detalle" asp-route-id="@unaContratacion.Id">Detalle</a>
-                    <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unaContratacion.Id">Eliminar</a>
-                </td>
-            </tr>
+            @foreach (Dominio.Contratacion unaContratacion in Model.Registros)
+            {
+                <tr>
+                    <td>@unaContratacion.Id</td><td>@unaContratacion.Fecha.ToShortDateString()</td>
+                    <td>@unaContratacion.Cliente.Nombre</td><td>@unaContratacion.Evento.Nombre</td>
+                    <td>@unaContratacion.FechaInicio.ToShortDateString()</td><td>@unaContratacion.FechaFin.ToShortDateString()</td>
+                    <td>@unaContratacion.EstadoSolicitud</td><td>@unaContratacion.Total</td>
+                    <td>
+                        <a class="btn btn-primary" asp-page="./Detalle" asp-route-id="@unaContratacion.Id">Detalle</a>
+                        <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unaContratacion.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
         }
-        @if (Model.Registros.Count == 0)
+        else
         {
             <tr><td colspan="9">No hay contrataciones ingresadas.</td></tr>
         }
