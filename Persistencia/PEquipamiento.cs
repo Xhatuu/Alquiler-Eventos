@@ -46,9 +46,9 @@ namespace Alquiler_Eventos.Persistencia
                 {
                     Cantidad = 1;
                 }
-                if (fila["Cantidad"].ToString() != "")
+                if (fila[6].ToString() != "")
                 {
-                    Cantidad = int.Parse(fila["Cantidad"].ToString());
+                    Cantidad = int.Parse(fila[6].ToString());
                 }
                 Equipamiento unEquipamiento = new Equipamiento(
                     int.Parse(fila[0].ToString()),

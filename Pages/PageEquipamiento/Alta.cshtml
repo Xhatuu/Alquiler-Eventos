@@ -4,23 +4,24 @@
     ViewData["Title"] = "Agregar equipamiento";
 }
 <div>
-    <h1 class="display-4 text-center">Agregar equipamiento</h1>
+    <h1 class="titulo-pagina">Agregar equipamiento</h1>
     <hr />
     @if (!string.IsNullOrEmpty(Model.Mensaje))
     {
         <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
     }
-    <form method="post">
-        <div class="row"><div class="col-sm-6">
-            <div class="form-group">
+    <form method="post" class="formulario">
+        <div class="row"><div class="col-12">
+            <div class="row">
+            <div class="form-group col-md-6">
                 <label for="id">ID:</label>
-                <input class="form-control" type="text" id="id" name="id" asp-for="id" readonly />
+                <input class="form-control campo-id" type="text" id="id" name="id" asp-for="id" readonly />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="codigo">Código:</label>
                 <input class="form-control" type="text" id="codigo" name="codigo" asp-for="codigo" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="estado">Estado:</label>
                 <select class="form-control" id="estado" name="estado" asp-for="estado">
                     <option value="">Seleccione un estado</option>
@@ -32,7 +33,7 @@
                     <option value="Fuera de servicio">Fuera de servicio</option>
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="idDeposito">Depósito:</label>
                 <select class="form-control" id="idDeposito" name="idDeposito" asp-for="idDeposito">
                     <option value="">Seleccione un depósito</option>
@@ -42,7 +43,7 @@
                     }
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="idTipoEquipamiento">Tipo de equipamiento:</label>
                 <select class="form-control" id="idTipoEquipamiento" name="idTipoEquipamiento" asp-for="idTipoEquipamiento">
                     <option value="">Seleccione un tipo de equipamiento</option>
@@ -52,14 +53,15 @@
                     }
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="cantidad">Cantidad en este depósito:</label>
                 <input class="form-control" type="text" id="cantidad" name="cantidad" asp-for="cantidad" />
                 <small>Para una unidad individualizada ingrese 1. Para un lote ingrese la cantidad que queda en este depósito.</small>
             </div>
-        </div></div>
+        </div>
+            </div></div>
         <hr />
-        <button class="btn btn-success" type="submit" asp-page-handler="Agregar">Agregar</button>
-        <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+        <button class="btn boton-principal" type="submit" asp-page-handler="Agregar">Agregar</button>
+        <a class="btn boton-volver" asp-page="./Listar">Volver</a>
     </form>
 </div>

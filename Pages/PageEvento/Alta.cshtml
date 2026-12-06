@@ -4,23 +4,24 @@
     ViewData["Title"] = "Agregar evento";
 }
 <div>
-    <h1 class="display-4 text-center">Agregar evento</h1>
+    <h1 class="titulo-pagina">Agregar evento</h1>
     <hr />
     @if (!string.IsNullOrEmpty(Model.Mensaje))
     {
         <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
     }
-    <form method="post">
-        <div class="row"><div class="col-sm-6">
-            <div class="form-group">
+    <form method="post" class="formulario">
+        <div class="row"><div class="col-12">
+            <div class="row">
+            <div class="form-group col-md-6">
                 <label for="id">ID:</label>
-                <input class="form-control" type="text" id="id" asp-for="id" readonly />
+                <input class="form-control campo-id" type="text" id="id" asp-for="id" readonly />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="nombre">Nombre:</label>
                 <input class="form-control" type="text" id="nombre" asp-for="nombre" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="tipo">Tipo de evento:</label>
                 <select class="form-control" id="tipo" name="tipo" asp-for="tipo">
                     <option value="">Seleccione un tipo de evento</option>
@@ -32,29 +33,30 @@
                     <option value="Actividad institucional">Actividad institucional</option>
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="fecha">Fecha del evento:</label>
                 <input class="form-control" type="date" id="fecha" asp-for="fecha" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="ubicacion">Ubicación:</label>
                 <input class="form-control" type="text" id="ubicacion" asp-for="ubicacion" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="horaInicio">Hora de inicio:</label>
                 <input class="form-control" type="time" id="horaInicio" asp-for="horaInicio" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="horaFin">Hora de fin:</label>
                 <input class="form-control" type="time" id="horaFin" asp-for="horaFin" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="cantAsistentes">Cantidad de asistentes:</label>
                 <input class="form-control" type="text" id="cantAsistentes" asp-for="cantAsistentes" />
             </div>
-        </div></div>
+        </div>
+            </div></div>
         <hr />
-        <button class="btn btn-success" type="submit" asp-page-handler="Agregar">Agregar</button>
+        <button class="btn boton-principal" type="submit" asp-page-handler="Agregar">Agregar</button>
     </form>
-    <a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>
+    <a class="btn boton-volver mt-2" asp-page="./Listar">Volver</a>
 </div>

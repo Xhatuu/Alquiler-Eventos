@@ -47,14 +47,7 @@ namespace Alquiler_Eventos.Pages.PageEvento
                 string HoraFin = Request.Form["horaFin"];
                 int CantAsistentes = int.Parse(Request.Form["cantAsistentes"]);
                 DateTime Fecha;
-                try
-                {
-                    Fecha = DateTime.Parse(Request.Form["fecha"]);
-                }
-                catch (Exception)
-                {
-                    throw new Exception("Debe ingresar una fecha válida para el evento.");
-                }
+                Fecha = DateTime.Parse(Request.Form["fecha"]);
                 registro = new Evento(Id, Nombre, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes, Tipo);
                 if (Request.Form["nombre"] == "")
                 {
@@ -82,15 +75,8 @@ namespace Alquiler_Eventos.Pages.PageEvento
                 }
                 DateTime Inicio;
                 DateTime Fin;
-                try
-                {
-                    Inicio = DateTime.Parse(HoraInicio);
-                    Fin = DateTime.Parse(HoraFin);
-                }
-                catch (Exception)
-                {
-                    throw new Exception("Debe ingresar horas válidas para el evento.");
-                }
+                Inicio = DateTime.Parse(HoraInicio);
+                Fin = DateTime.Parse(HoraFin);
                 if (Fin <= Inicio)
                 {
                     throw new Exception("La hora de fin debe ser posterior a la hora de inicio.");

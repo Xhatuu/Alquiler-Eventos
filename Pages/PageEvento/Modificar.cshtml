@@ -4,7 +4,7 @@
     ViewData["Title"] = "Modificar evento";
 }
 <div>
-    <h1 class="display-4 text-center">Modificar evento</h1>
+    <h1 class="titulo-pagina">Modificar evento</h1>
     <hr />
     @if (!string.IsNullOrEmpty(Model.Mensaje))
     {
@@ -12,17 +12,18 @@
     }
     @if (Model.registro != null)
     {
-    <form method="post">
-        <div class="row"><div class="col-sm-6">
-            <div class="form-group">
+    <form method="post" class="formulario">
+        <div class="row"><div class="col-12">
+            <div class="row">
+            <div class="form-group col-md-6">
                 <label for="id">ID:</label>
-                <input class="form-control" type="text" id="id" name="id" value="@Model.registro.Id" readonly />
+                <input class="form-control campo-id" type="text" id="id" name="id" value="@Model.registro.Id" readonly />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="nombre">Nombre:</label>
                 <input class="form-control" type="text" id="nombre" name="nombre" value="@Model.registro.Nombre" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="tipo">Tipo de evento:</label>
                 <select class="form-control" id="tipo" name="tipo" asp-for="registro.Tipo">
                     <option value="">Seleccione un tipo de evento</option>
@@ -34,34 +35,35 @@
                     <option value="Actividad institucional">Actividad institucional</option>
                 </select>
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="fecha">Fecha del evento:</label>
                 <input class="form-control" type="date" id="fecha" name="fecha" asp-for="registro.Fecha" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="ubicacion">Ubicación:</label>
                 <input class="form-control" type="text" id="ubicacion" name="ubicacion" value="@Model.registro.Ubicacion" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="horaInicio">Hora de inicio:</label>
                 <input class="form-control" type="time" id="horaInicio" name="horaInicio" asp-for="registro.HoraInicio" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="horaFin">Hora de fin:</label>
                 <input class="form-control" type="time" id="horaFin" name="horaFin" asp-for="registro.HoraFin" />
             </div>
-            <div class="form-group">
+            <div class="form-group col-md-6">
                 <label for="cantAsistentes">Cantidad de asistentes:</label>
                 <input class="form-control" type="text" id="cantAsistentes" name="cantAsistentes" value="@Model.registro.CantAsistentes" />
             </div>
-        </div></div>
+        </div>
+            </div></div>
         <hr />
-        <button class="btn btn-success" type="submit" asp-page-handler="Modificar">Modificar</button>
+        <button class="btn boton-principal" type="submit" asp-page-handler="Modificar">Modificar</button>
     </form>
     }
     else
     {
         <div class="alert alert-danger" role="alert">El registro no existe.</div>
     }
-    <a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>
+    <a class="btn boton-volver mt-2" asp-page="./Listar">Volver</a>
 </div>

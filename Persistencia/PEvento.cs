@@ -23,7 +23,7 @@ namespace Alquiler_Eventos.Persistencia
                     fila[4].ToString(),
                     fila[5].ToString(),
                     int.Parse(fila[6].ToString()),
-                    fila["Tipo"].ToString()
+                    fila[7].ToString()
                     );
                 lista.Add(unEvento);
             }

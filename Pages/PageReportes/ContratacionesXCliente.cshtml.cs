@@ -47,17 +47,10 @@ namespace Alquiler_Eventos.Pages.PageReportes
                 {
                     throw new Exception("Debe ingresar fechas válidas para el reporte.");
                 }
-                try
-                {
-                    fechaDesde = DateTime.Parse(Request.Form["fechaDesde"]);
-                    fechaHasta = DateTime.Parse(Request.Form["fechaHasta"]);
-                }
-                catch (Exception)
-                {
-                    throw new Exception("Debe ingresar fechas válidas para el reporte.");
-                }
+                fechaDesde = DateTime.Parse(Request.Form["fechaDesde"]);
+                fechaHasta = DateTime.Parse(Request.Form["fechaHasta"]);
                 Controladora unaControladora = new Controladora();
-                if (DateTime.Parse(fechaHasta.ToShortDateString()) < DateTime.Parse(fechaDesde.ToShortDateString()))
+                if (fechaHasta < fechaDesde)
                 {
                     throw new Exception("La fecha hasta no puede ser anterior a la fecha desde.");
                 }

@@ -28,15 +28,8 @@ namespace Alquiler_Eventos.Pages.PageReportes
                 {
                     throw new Exception("Debe ingresar fechas válidas para el reporte.");
                 }
-                try
-                {
-                    fechaDesde = DateTime.Parse(Request.Form["fechaDesde"]);
-                    fechaHasta = DateTime.Parse(Request.Form["fechaHasta"]);
-                }
-                catch (Exception)
-                {
-                    throw new Exception("Debe ingresar fechas válidas para el reporte.");
-                }
+                fechaDesde = DateTime.Parse(Request.Form["fechaDesde"]);
+                fechaHasta = DateTime.Parse(Request.Form["fechaHasta"]);
                 Controladora unaControladora = new Controladora();
                 if (fechaHasta < fechaDesde)
                 {
@@ -53,9 +46,12 @@ namespace Alquiler_Eventos.Pages.PageReportes
                         MayorCantidad = Cantidad;
                         MasAlquilado = unTipo.Nombre;
                     }
-                    else if (Cantidad > 0 && Cantidad == MayorCantidad)
+                    else
                     {
-                        MasAlquilado += ", " + unTipo.Nombre;
+                        if (Cantidad > 0 && Cantidad == MayorCantidad)
+                        {
+                            MasAlquilado += ", " + unTipo.Nombre;
+                        }
                     }
                 }
                 Consultado = true;

@@ -3,14 +3,15 @@
 @{
     ViewData["Title"] = "Tipos de equipamiento";
 }
-<h1 class="display-4 text-center">Tipos de equipamiento</h1>
+<h1 class="titulo-pagina">Tipos de equipamiento</h1>
 <hr />
 @if (!string.IsNullOrEmpty(Model.Mensaje))
 {
     <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
 }
-<a class="btn btn-success" asp-page="./Alta">Agregar</a>
-<table class="table text-center">
+<a class="btn boton-principal" asp-page="./Alta">Agregar</a>
+<div class="tabla-contenedor">
+<table class="table">
     <thead><tr><th>ID</th><th>Nombre</th><th>Individualizado</th><th>Cantidad total</th><th>Precio</th><th>Acciones</th></tr></thead>
     <tbody>
     @if (Model.Tipos != null && Model.Tipos.Any())
@@ -23,8 +24,8 @@
                 <td>@if (!unTipo.Individualizado) { @unTipo.CantidadDisponible } else { <span>-</span> }</td>
                 <td>@unTipo.PrecioAlquiler</td>
                 <td>
-                    <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unTipo.Id">Modificar</a>
-                    <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unTipo.Id">Eliminar</a>
+                    <a class="btn boton-principal" asp-page="./Modificar" asp-route-id="@unTipo.Id">Modificar</a>
+                    <a class="btn boton-eliminar" asp-page="./Eliminar" asp-route-id="@unTipo.Id">Eliminar</a>
                 </td>
             </tr>
         }
@@ -35,3 +36,4 @@
     }
     </tbody>
 </table>
+</div>

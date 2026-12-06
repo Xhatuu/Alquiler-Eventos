@@ -1,14 +1,14 @@
-﻿@page
+@page
 @model Alquiler_Eventos.Pages.PageCliente.EliminarModel
 @{
     ViewData["Title"] = "Eliminar Cliente";
 }
 <div class="text-left">
-    <h1 class="display-4 text-center">Eliminar Cliente</h1>
+    <h1 class="titulo-pagina">Eliminar Cliente</h1>
     <hr />
     @if (Model.cliente != null && Model.cliente.Id > 0)
     {
-    <dl class="row">
+    <dl class="row ficha-registro">
         <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.cliente.Id)
         </dt>
@@ -64,15 +64,15 @@
         <input type="hidden" name="id" value="@Model.cliente.Id"/>
         <div class="row">
             <div class="mt-2">
-                <button type="submit" asp-page-handler="Eliminar" class="btn btn-danger">Eliminar</button>
-                <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+                <button type="submit" asp-page-handler="Eliminar" class="btn boton-eliminar">Eliminar</button>
+                <a class="btn boton-volver" asp-page="./Listar">Volver</a>
             </div>
         </div>
     </form>
     }
     else
     {
-        <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+        <a class="btn boton-volver" asp-page="./Listar">Volver</a>
     }
     @if (!string.IsNullOrEmpty(Model.Mensaje))
     {

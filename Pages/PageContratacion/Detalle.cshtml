@@ -4,7 +4,7 @@
     ViewData["Title"] = "Detalle de contratación";
 }
 <div>
-    <h1 class="display-4 text-center">Detalle de contratación</h1>
+    <h1 class="titulo-pagina">Detalle de contratación</h1>
     <hr />
     @if (!string.IsNullOrEmpty(Model.Mensaje))
     {
@@ -12,7 +12,7 @@
     }
     @if (Model.registro != null && Model.registro.Id > 0)
     {
-        <dl class="row">
+        <dl class="row ficha-registro">
             <dt class="col-sm-3">ID</dt><dd class="col-sm-9">@Model.registro.Id</dd>
             <dt class="col-sm-3">Fecha de contratación</dt><dd class="col-sm-9">@Model.registro.Fecha.ToShortDateString()</dd>
             <dt class="col-sm-3">Cliente</dt><dd class="col-sm-9">@Model.registro.Cliente.Nombre</dd>
@@ -23,7 +23,8 @@
             <dt class="col-sm-3">Fin del alquiler</dt><dd class="col-sm-9">@Model.registro.FechaFin.ToShortDateString()</dd>
             <dt class="col-sm-3">Estado de la solicitud</dt><dd class="col-sm-9">@Model.registro.EstadoSolicitud</dd>
         </dl>
-        <table class="table text-center">
+        <div class="tabla-contenedor">
+<table class="table">
             <thead><tr><th>Equipamiento</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead>
             <tbody>
             @foreach (Dominio.LineaContratacion unaLinea in Model.registro.LineasContratacion)
@@ -36,6 +37,7 @@
             </tbody>
             <tfoot><tr><td colspan="3"><strong>Total:</strong></td><td>@Model.registro.Total</td></tr></tfoot>
         </table>
+</div>
         <form method="post">
             <input type="hidden" name="id" value="@Model.registro.Id" />
             <label for="estadoSolicitud">Estado de la solicitud:</label>
@@ -43,8 +45,8 @@
                 <option value="Aprobada">Aprobada</option>
                 <option value="Rechazada">Rechazada</option>
             </select>
-            <button class="btn btn-success mt-2" type="submit" asp-page-handler="CambiarEstado">Guardar estado</button>
+            <button class="btn boton-principal mt-2" type="submit" asp-page-handler="CambiarEstado">Guardar estado</button>
         </form>
     }
-    <a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>
+    <a class="btn boton-volver mt-2" asp-page="./Listar">Volver</a>
 </div>

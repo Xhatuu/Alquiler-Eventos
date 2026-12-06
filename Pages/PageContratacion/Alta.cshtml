@@ -4,18 +4,18 @@
     ViewData["Title"] = "Agregar contratación";
 }
 <div>
-    <h1 class="display-4 text-center">Agregar contratación</h1>
+    <h1 class="titulo-pagina">Agregar contratación</h1>
     <hr />
     @if (!string.IsNullOrEmpty(Model.Mensaje))
     {
         <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
     }
-    <form method="post">
+    <form method="post" class="formulario">
         <div class="row">
             <div class="col-sm-4">
                 <div class="form-group">
                     <label for="id">ID:</label>
-                    <input class="form-control" type="text" id="id" name="id" asp-for="Contratacion.Id" readonly />
+                    <input class="form-control campo-id" type="text" id="id" name="id" asp-for="Contratacion.Id" readonly />
                 </div>
                 <div class="form-group">
                     <label for="fecha">Fecha de contratación:</label>
@@ -86,7 +86,8 @@
             </div>
         </div>
         <hr />
-        <table class="table text-center">
+        <div class="tabla-contenedor">
+<table class="table">
             <thead><tr><th>Equipamiento</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th>Acciones</th></tr></thead>
             <tbody>
             @if (Model.LineasContratacion != null && Model.LineasContratacion.Any())
@@ -98,7 +99,7 @@
                             @unaLinea.Equipamiento.Codigo - @unaLinea.Equipamiento.TipoEquipamiento.Nombre
                         </td>
                         <td>@unaLinea.Precio</td><td>@unaLinea.Cantidad</td><td>@unaLinea.SubTotal</td>
-                        <td><button class="btn btn-danger" type="submit" name="idLinea" value="@unaLinea.Id" asp-page-handler="QuitarLinea">Quitar</button></td>
+                        <td><button class="btn boton-eliminar" type="submit" name="idLinea" value="@unaLinea.Id" asp-page-handler="QuitarLinea">Quitar</button></td>
                     </tr>
                 }
             }
@@ -109,7 +110,8 @@
             </tbody>
             <tfoot><tr><td colspan="3"><strong>Total:</strong></td><td>@Model.Total</td><td></td></tr></tfoot>
         </table>
-        <button class="btn btn-success" type="submit" asp-page-handler="AgregarContratacion">Guardar contratación</button>
-        <button class="btn btn-warning" type="submit" asp-page-handler="Cancelar">Cancelar contratación</button>
+</div>
+        <button class="btn boton-principal" type="submit" asp-page-handler="AgregarContratacion">Guardar contratación</button>
+        <button class="btn boton-volver" type="submit" asp-page-handler="Cancelar">Cancelar contratación</button>
     </form>
 </div>

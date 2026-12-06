@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Modificar tipo de equipamiento";
 }
-<h1 class="display-4 text-center">Modificar tipo de equipamiento</h1>
+<h1 class="titulo-pagina">Modificar tipo de equipamiento</h1>
 <hr />
 @if (!string.IsNullOrEmpty(Model.Mensaje))
 {
@@ -11,21 +11,22 @@
 }
 @if (Model.registro != null)
 {
-<form method="post">
-    <div class="row"><div class="col-sm-6">
-        <div class="form-group">
+<form method="post" class="formulario">
+    <div class="row"><div class="col-12">
+            <div class="row">
+        <div class="form-group col-md-6">
             <label for="id">ID:</label>
-            <input class="form-control" type="text" id="id" name="id" value="@Model.registro.Id" readonly />
+            <input class="form-control campo-id" type="text" id="id" name="id" value="@Model.registro.Id" readonly />
         </div>
-        <div class="form-group">
+        <div class="form-group col-md-6">
             <label for="nombre">Nombre:</label>
             <input class="form-control" type="text" id="nombre" name="nombre" value="@Model.registro.Nombre" />
         </div>
-        <div class="form-group">
+        <div class="form-group col-md-6">
             <label for="caracteristicas">Características:</label>
             <input class="form-control" type="text" id="caracteristicas" name="caracteristicas" value="@Model.registro.Caracteristicas" />
         </div>
-        <div class="form-group">
+        <div class="form-group col-md-6">
             <label for="individualizado">Individualizado:</label>
             @if (Model.registro.Individualizado)
             {
@@ -36,22 +37,23 @@
                 <input class="form-check-input" type="checkbox" id="individualizado" name="individualizado" value="true" />
             }
         </div>
-        <div class="form-group">
+        <div class="form-group col-md-6">
             <label for="cantidadDisponible">Cantidad total:</label>
             <input class="form-control" type="text" id="cantidadDisponible" name="cantidadDisponible" value="@Model.registro.CantidadDisponible" />
             <small>Solo para elementos administrados por cantidad.</small>
         </div>
-        <div class="form-group">
+        <div class="form-group col-md-6">
             <label for="precioAlquiler">Precio de alquiler por unidad:</label>
             <input class="form-control" type="text" id="precioAlquiler" name="precioAlquiler" value="@Model.registro.PrecioAlquiler" />
         </div>
-    </div></div>
+    </div>
+            </div></div>
     <hr />
-    <button class="btn btn-success" type="submit" asp-page-handler="Modificar">Modificar</button>
+    <button class="btn boton-principal" type="submit" asp-page-handler="Modificar">Modificar</button>
 </form>
 }
 else
 {
         <div class="alert alert-danger" role="alert">El registro no existe.</div>
 }
-<a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>
+<a class="btn boton-volver mt-2" asp-page="./Listar">Volver</a>
