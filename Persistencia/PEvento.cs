@@ -18,12 +18,12 @@ namespace Alquiler_Eventos.Persistencia
                 Evento unEvento = new Evento(
                     int.Parse(fila[0].ToString()),
                     fila[1].ToString(),
-                    DateTime.Parse(fila[2].ToString()),
-                    fila[3].ToString(),
+                    fila[2].ToString(),
+                    DateTime.Parse(fila[3].ToString()),
                     fila[4].ToString(),
                     fila[5].ToString(),
-                    int.Parse(fila[6].ToString()),
-                    fila["Tipo"].ToString()
+                    fila[6].ToString(),
+                    int.Parse(fila[7].ToString())
                     );
                 lista.Add(unEvento);
             }
@@ -53,9 +53,9 @@ namespace Alquiler_Eventos.Persistencia
             return Conexion.Ejecutar(sql);
         }
 
-        public bool Modificar(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes, string pTipo)
+        public bool Modificar(int pId, string pNombre, string pTipo, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes)
         {
-            string sql = "UPDATE Evento SET Nombre = '" + pNombre + "', Fecha = '" + pFecha.ToShortDateString() + "', Ubicacion = '" + pUbicacion + "', HoraInicio = '" + pHoraInicio.ToString() + "', HoraFin = '" + pHoraFin.ToString() + "', CantAsistentes = " + pCantAsistentes + ", Tipo = '" + pTipo + "' "
+            string sql = "UPDATE Evento SET Nombre = '" + pNombre + "', Tipo = '" + pTipo + "', Fecha = '" + pFecha.ToShortDateString() + "', Ubicacion = '" + pUbicacion + "', HoraInicio = '" + pHoraInicio.ToString() + "', HoraFin = '" + pHoraFin.ToString() + "', CantAsistentes = " + pCantAsistentes + " "
                 + "WHERE Id = " + pId.ToString();
             return Conexion.Ejecutar(sql);
         }

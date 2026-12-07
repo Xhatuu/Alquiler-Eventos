@@ -55,7 +55,7 @@ namespace Alquiler_Eventos.Pages.PageEvento
                 {
                     throw new Exception("Debe ingresar una fecha válida para el evento.");
                 }
-                registro = new Evento(Id, Nombre, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes, Tipo);
+                registro = new Evento(Id, Nombre, Tipo, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes);
                 if (Request.Form["nombre"] == "")
                 {
                     throw new Exception("Debe ingresar el nombre y la ubicación del evento.");
@@ -95,7 +95,7 @@ namespace Alquiler_Eventos.Pages.PageEvento
                 {
                     throw new Exception("La hora de fin debe ser posterior a la hora de inicio.");
                 }
-                if (!unaControladora.ModificarEvento(Id, Nombre, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes, Tipo))
+                if (!unaControladora.ModificarEvento(Id, Nombre, Tipo, Fecha, Ubicacion, HoraInicio, HoraFin, CantAsistentes))
                 {
                     throw new Exception("El evento no existe.");
                 }

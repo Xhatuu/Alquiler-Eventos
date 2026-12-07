@@ -9,6 +9,7 @@ namespace Alquiler_Eventos.Pages.PageTipoEquipamiento
         public string Mensaje { get; set; } = "";
         public int id { get; set; }
         public string nombre { get; set; } = "";
+        public string descripcion { get; set; } = "";
         public string caracteristicas { get; set; } = "";
         public bool individualizado { get; set; }
         public string cantidadDisponible { get; set; } = "0";
@@ -30,6 +31,7 @@ namespace Alquiler_Eventos.Pages.PageTipoEquipamiento
             try
             {
                 nombre = Request.Form["nombre"];
+                descripcion = Request.Form["descripcion"];
                 caracteristicas = Request.Form["caracteristicas"];
                 individualizado = Request.Form["individualizado"] == "true";
                 cantidadDisponible = Request.Form["cantidadDisponible"];
@@ -61,7 +63,7 @@ namespace Alquiler_Eventos.Pages.PageTipoEquipamiento
 
 
                 Controladora unaControladora = new Controladora();
-                TipoEquipamiento unTipo = new TipoEquipamiento(id, nombre, "", caracteristicas, individualizado, Cantidad, Precio);
+                TipoEquipamiento unTipo = new TipoEquipamiento(id, nombre, descripcion, caracteristicas, individualizado, Cantidad, Precio);
                 if (!unaControladora.AltaTipoEquipamiento(unTipo))
                 {
                     throw new Exception("Ya existe un tipo de equipamiento con ese ID.");

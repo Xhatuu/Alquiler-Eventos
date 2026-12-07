@@ -108,7 +108,7 @@ namespace Alquiler_Eventos.Pages.PageEvento
                 }
                 fecha = Fecha;
                 Controladora unaControladora = new Controladora();
-                Evento unEvento = new Evento(id, nombre, Fecha, ubicacion, horaInicio, horaFin, int.Parse(cantAsistentes), tipo);
+                Evento unEvento = new Evento(id, nombre, tipo, Fecha, ubicacion, horaInicio, horaFin, int.Parse(cantAsistentes));
                 if (!unaControladora.AltaEvento(unEvento))
                 {
                     throw new Exception("Ya existe un evento con ese ID.");

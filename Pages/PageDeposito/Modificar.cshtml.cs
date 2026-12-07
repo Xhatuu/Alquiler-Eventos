@@ -34,7 +34,8 @@ namespace Alquiler_Eventos.Pages.PageDeposito
                 }
                 string Nombre = Request.Form["nombre"];
                 string Direccion = Request.Form["direccion"];
-                registro = new Deposito(Id, Nombre, Direccion, registro.Descripcion);
+                string Descripcion = Request.Form["descripcion"];
+                registro = new Deposito(Id, Nombre, Direccion, Descripcion);
                 if (Request.Form["nombre"] == "")
                 {
                     throw new Exception("Debe ingresar nombre.");
@@ -43,7 +44,7 @@ namespace Alquiler_Eventos.Pages.PageDeposito
                 {
                     throw new Exception("Debe ingresar dirección.");
                 }
-                if (!unaControladora.ModificarDeposito(Id, Nombre, Direccion, registro.Descripcion))
+                if (!unaControladora.ModificarDeposito(Id, Nombre, Direccion, Descripcion))
                 {
                     throw new Exception("El registro no existe o los datos seleccionados no son validos.");
                 }

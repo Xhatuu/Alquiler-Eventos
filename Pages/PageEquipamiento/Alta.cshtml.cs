@@ -11,6 +11,7 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
         public string cantidad { get; set; } = "1";
         public string codigo { get; set; } = "";
         public string estado { get; set; } = "";
+        public string observaciones { get; set; } = "";
         public string idDeposito { get; set; } = "";
         public string idTipoEquipamiento { get; set; } = "";
         public List<Deposito> Depositos { get; set; } = new List<Deposito>();
@@ -55,6 +56,7 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
             {
                 cantidad = Request.Form["cantidad"].ToString();
                 codigo = Request.Form["codigo"].ToString();
+                observaciones = Request.Form["observaciones"].ToString();
                 estado = Request.Form["estado"].ToString();
                 idDeposito = Request.Form["idDeposito"].ToString();
                 idTipoEquipamiento = Request.Form["idTipoEquipamiento"].ToString();
@@ -123,7 +125,7 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
                 {
                     throw new Exception("Debe seleccionar un tipo de equipamiento existente.");
                 }
-                Equipamiento unRegistro = new Equipamiento(int.Parse(Request.Form["id"]), Request.Form["codigo"].ToString(), Request.Form["estado"].ToString(), unDeposito, unTipoEquipamiento, "", int.Parse(Request.Form["cantidad"]));
+                Equipamiento unRegistro = new Equipamiento(int.Parse(Request.Form["id"]), Request.Form["codigo"].ToString(), Request.Form["estado"].ToString(), unDeposito, unTipoEquipamiento, Request.Form["observaciones"].ToString(), int.Parse(Request.Form["cantidad"]));
                 if (!unaControladora.AltaEquipamiento(unRegistro))
                 {
                     throw new Exception("Ya existe un registro con ese ID.");

@@ -65,6 +65,7 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
                 string Codigo = Request.Form["codigo"];
                 string Estado = Request.Form["estado"];
                 int Cantidad = int.Parse(Request.Form["cantidad"]);
+                string Observaciones = Request.Form["observaciones"];
                 Deposito unDeposito = unaControladora.BuscarDeposito(int.Parse(Request.Form["idDeposito"]));
                 TipoEquipamiento unTipo = unaControladora.BuscarTipoEquipamiento(int.Parse(Request.Form["idTipoEquipamiento"]));
                 if (unDeposito == null)
@@ -75,7 +76,7 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
                 {
                     throw new Exception("Debe seleccionar un tipo de equipamiento existente.");
                 }
-                registro = new Equipamiento(Id, Codigo, Estado, unDeposito, unTipo, registro.Observaciones, Cantidad);
+                registro = new Equipamiento(Id, Codigo, Estado, unDeposito, unTipo, Observaciones, Cantidad);
                 if (Request.Form["codigo"] == "")
                 {
                     throw new Exception("Debe ingresar código.");
@@ -88,7 +89,7 @@ namespace Alquiler_Eventos.Pages.PageEquipamiento
                 {
                     throw new Exception("Debe ingresar una cantidad mayor que cero.");
                 }
-                if (!unaControladora.ModificarEquipamiento(Id, Codigo, Estado, unDeposito, unTipo, registro.Observaciones, Cantidad))
+                if (!unaControladora.ModificarEquipamiento(Id, Codigo, Estado, unDeposito, unTipo, Observaciones, Cantidad))
                 {
                     throw new Exception("El registro no existe o los datos seleccionados no son validos.");
                 }

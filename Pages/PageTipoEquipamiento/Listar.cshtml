@@ -11,14 +11,17 @@
 }
 <a class="btn btn-success" asp-page="./Alta">Agregar</a>
 <table class="table text-center">
-    <thead><tr><th>ID</th><th>Nombre</th><th>Individualizado</th><th>Cantidad total</th><th>Precio</th><th>Acciones</th></tr></thead>
+    <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Cracterísticas</th><th>Individualizado</th><th>Cantidad total</th><th>Precio</th><th>Acciones</th></tr></thead>
     <tbody>
     @if (Model.Tipos != null && Model.Tipos.Any())
     {
         @foreach (Dominio.TipoEquipamiento unTipo in Model.Tipos)
         {
             <tr>
-                <td>@unTipo.Id</td><td>@unTipo.Nombre</td>
+                <td>@unTipo.Id</td>
+                <td>@unTipo.Nombre</td>
+                <td>@unTipo.Descripcion</td>
+                <td>@unTipo.Caracteristicas</td>
                 <td>@if (unTipo.Individualizado) { <span>Sí</span> } else { <span>No</span> }</td>
                 <td>@if (!unTipo.Individualizado) { @unTipo.CantidadDisponible } else { <span>-</span> }</td>
                 <td>@unTipo.PrecioAlquiler</td>

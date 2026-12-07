@@ -20,7 +20,7 @@ namespace Alquiler_Eventos.Dominio
         public string HoraFin { get { return aHoraFin; } set { aHoraFin = value; } }
         public int CantAsistentes { get { return aCantAsistentes; } set { aCantAsistentes = value; } }
 
-        public Evento(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio,  string pHoraFin, int pCantAsistentes, string pTipo)
+        public Evento(int pId, string pNombre, string pTipo, DateTime pFecha, string pUbicacion, string pHoraInicio,  string pHoraFin, int pCantAsistentes)
         {
             aId = pId;
             aNombre = pNombre;

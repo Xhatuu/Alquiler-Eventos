@@ -119,9 +119,9 @@ namespace Alquiler_Eventos.Persistencia
         {
             return new PEvento().Baja(pId);
         }
-        public bool ModificarEvento(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes, string pTipo)
+        public bool ModificarEvento(int pId, string pNombre, string pTipo, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes)
         {
-            return new PEvento().Modificar(pId, pNombre, pFecha, pUbicacion, pHoraInicio, pHoraFin, pCantAsistentes, pTipo);
+            return new PEvento().Modificar(pId, pNombre, pTipo, pFecha, pUbicacion, pHoraInicio, pHoraFin, pCantAsistentes);
         }
         #endregion
 

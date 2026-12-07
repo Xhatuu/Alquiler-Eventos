@@ -41,6 +41,7 @@ namespace Alquiler_Eventos.Pages.PageTipoEquipamiento
                     throw new Exception("El precio debe ser un número válido.");
                 }
                 string Nombre = Request.Form["nombre"];
+                string Descripcion = Request.Form["descripcion"];
                 string Caracteristicas = Request.Form["caracteristicas"];
                 int Cantidad = int.Parse(Request.Form["cantidadDisponible"]);
                 double Precio = double.Parse(Request.Form["precioAlquiler"]);
@@ -49,12 +50,12 @@ namespace Alquiler_Eventos.Pages.PageTipoEquipamiento
                 {
                     Individualizado = true;
                 }
-                registro = new TipoEquipamiento(Id, Nombre, registro.Descripcion, Caracteristicas, Individualizado, Cantidad, Precio);
+                registro = new TipoEquipamiento(Id, Nombre, Descripcion, Caracteristicas, Individualizado, Cantidad, Precio);
                 if (Request.Form["nombre"] == "")
                 {
                     throw new Exception("Debe ingresar nombre del tipo.");
                 }
-                if (!unaControladora.ModificarTipoEquipamiento(Id, Nombre, registro.Descripcion, Caracteristicas, Individualizado, Cantidad, Precio))
+                if (!unaControladora.ModificarTipoEquipamiento(Id, Nombre, Descripcion, Caracteristicas, Individualizado, Cantidad, Precio))
                 {
                     throw new Exception("El tipo de equipamiento no existe.");
                 }

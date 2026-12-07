@@ -70,7 +70,7 @@ namespace Alquiler_Eventos.Persistencia
                 Equipamiento unEquipamiento = null;
                 foreach (Equipamiento equipo in equipamientos)
                 {
-                    if (equipo.Id == int.Parse(fila[2].ToString()))
+                    if (equipo.Id == int.Parse(fila[1].ToString()))
                     {
                         unEquipamiento = equipo;
                     }
@@ -78,9 +78,9 @@ namespace Alquiler_Eventos.Persistencia
                 LineaContratacion unaLinea = new LineaContratacion(
                     int.Parse(fila[0].ToString()),
                     unEquipamiento,
-                    int.Parse(fila[3].ToString()),
-                    double.Parse(fila[4].ToString()),
-                    double.Parse(fila[5].ToString())
+                    int.Parse(fila[2].ToString()),
+                    double.Parse(fila[3].ToString()),
+                    double.Parse(fila[4].ToString())
                     );
                 if (unaLinea.Equipamiento == null)
                 {

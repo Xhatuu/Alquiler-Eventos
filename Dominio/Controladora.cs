@@ -524,7 +524,7 @@ namespace Alquiler_Eventos.Dominio
             }
             return false;
         }
-        public bool ModificarEvento(int pId, string pNombre, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes, string pTipo)
+        public bool ModificarEvento(int pId, string pNombre, string pTipo, DateTime pFecha, string pUbicacion, string pHoraInicio, string pHoraFin, int pCantAsistentes)
         {
             Evento EventoAModificar = BuscarEvento(pId);
             if (EventoAModificar != null)
@@ -546,7 +546,7 @@ namespace Alquiler_Eventos.Dominio
                         }
                     }
                 }
-                if (Persistencia.ModificarEvento(pId, pNombre, pFecha, pUbicacion, pHoraInicio, pHoraFin, pCantAsistentes, pTipo))
+                if (Persistencia.ModificarEvento(pId, pNombre, pTipo, pFecha, pUbicacion, pHoraInicio, pHoraFin, pCantAsistentes))
                 {
                     EventoAModificar.Nombre = pNombre;
                     EventoAModificar.Tipo = pTipo;

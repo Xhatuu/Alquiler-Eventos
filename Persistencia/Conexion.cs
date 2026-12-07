@@ -6,7 +6,7 @@ namespace Alquiler_Eventos.Persistencia
 {
     public class Conexion
     {
-        private static string source = "(localdb)\\MSSQLLocalDB";
+        private static string source = "WIN-MIO2KVL2L05\\SQLEXPRESS";
         private static string baseDatos = "Prog2";
         private static string cadenaConexion = "Data Source="+source+
             ";Initial Catalog="+baseDatos+";Integrated Security=SSPI; Encrypt=False";

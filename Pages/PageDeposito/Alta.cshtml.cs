@@ -10,6 +10,7 @@ namespace Alquiler_Eventos.Pages.PageDeposito
         public int id { get; set; } = 0;
         public string nombre { get; set; } = "";
         public string direccion { get; set; } = "";
+        public string descripcion { get; set; } = "";
         public void OnGet()
         {
             try
@@ -49,7 +50,7 @@ namespace Alquiler_Eventos.Pages.PageDeposito
                 }
 
                 Controladora unaControladora = new Controladora();
-                Deposito unRegistro = new Deposito(int.Parse(Request.Form["id"]), Request.Form["nombre"].ToString(), Request.Form["direccion"].ToString(), "");
+                Deposito unRegistro = new Deposito(int.Parse(Request.Form["id"]), Request.Form["nombre"].ToString(), Request.Form["direccion"].ToString(), Request.Form["descripcion"].ToString());
                 if (!unaControladora.AltaDeposito(unRegistro))
                 {
                     throw new Exception("Ya existe un registro con ese ID.");
