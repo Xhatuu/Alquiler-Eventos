@@ -3,14 +3,14 @@
 @{
     ViewData["Title"] = "Equipamiento más alquilado";
 }
-<h1 class="display-4 text-center">Equipamiento más alquilado</h1>
+<h1 class="titulo-pagina">Equipamiento más alquilado</h1>
 <hr />
 <p>Se consideran las cantidades de las contrataciones aprobadas, filtradas por su fecha de contratación.</p>
 @if (!string.IsNullOrEmpty(Model.Mensaje))
 {
     <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
 }
-<form method="post">
+<form method="post" class="formulario formulario-reporte">
     <div class="row">
         <div class="col-sm-3">
             <label for="fechaDesde">Desde:</label>
@@ -21,7 +21,7 @@
             <input class="form-control" type="date" id="fechaHasta" asp-for="fechaHasta" />
         </div>
         <div class="col-sm-3 mt-4">
-            <button class="btn btn-success" type="submit" asp-page-handler="Listar">Listar</button>
+            <button class="btn boton-principal" type="submit" asp-page-handler="Listar">Listar</button>
         </div>
     </div>
 </form>
@@ -32,7 +32,8 @@
 {
     <p>Tipo con mayor cantidad alquilada: <strong>@Model.MasAlquilado</strong>.</p>
 }
-<table class="table text-center">
+<div class="tabla-contenedor">
+<table class="table">
     <thead><tr><th>Tipo de equipamiento</th><th>Unidades alquiladas</th><th>Contrataciones</th></tr></thead>
     <tbody>
     @foreach (Dominio.TipoEquipamiento unTipo in Model.Tipos)
@@ -48,4 +49,5 @@
     }
     </tbody>
 </table>
+</div>
 }

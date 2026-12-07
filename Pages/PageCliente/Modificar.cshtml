@@ -4,22 +4,23 @@
     ViewData["Title"] = "Modificar Cliente";
 }
 <div class="text-left">
-    <h1 class="display-4 text-center">Modificar un Cliente</h1>
+    <h1 class="titulo-pagina">Modificar un Cliente</h1>
     <hr />
     @if (Model.cliente != null)
     {
-    <form method="post">
+    <form method="post" class="formulario">
         <div class="row">
-            <div class="col-sm-4">
-                <div class="form-group">
+            <div class="col-12">
+            <div class="row">
+                <div class="form-group col-md-6">
                     <label for="id">ID:</label>
-                    <input class="form-control" type="text" name="id" id="id" readonly value="@Model.cliente.Id"/>
+                    <input class="form-control campo-id" type="text" name="id" id="id" readonly value="@Model.cliente.Id"/>
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                     <label for="nombre">Nombre:</label>
                     <input class="form-control" type="text" name="nombre" id="nombre" value="@Model.cliente.Nombre" />
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                     <label for="tipo">Tipo:</label>
                     <select class="form-control" name="tipo" id="tipo" asp-for="cliente.Tipo">
                         <option value="">Seleccione un tipo</option>
@@ -28,23 +29,23 @@
                         <option value="Organizacion">Organización</option>
                     </select>
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                     <label for="documento">Documento:</label>
                     <input class="form-control" type="text" name="documento" id="documento" value="@Model.cliente.Documento" />
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                     <label for="direccion">Dirección:</label>
                     <input class="form-control" type="text" name="direccion" id="direccion" value="@Model.cliente.Direccion" />
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                     <label for="telefono">Teléfono:</label>
                     <input class="form-control" type="text" name="telefono" id="telefono" value="@Model.cliente.Telefono" />
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                     <label for="email">Email:</label>
                     <input class="form-control" type="text" name="email" id="email" value="@Model.cliente.Email" />
                 </div>
-                <div class="form-group">
+                <div class="form-group col-md-6">
                      <label for="activo">Activo:</label>
                      @if (Model.cliente.Activo)
                     {
@@ -56,12 +57,13 @@
                     }
                 </div>
             </div>
+            </div>
         </div>
         <hr />
         <div class="row">
             <div class="mt-2">
-                <button class="btn btn-success" type="submit" asp-page-handler="Modificar">Modificar</button>
-                <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+                <button class="btn boton-principal" type="submit" asp-page-handler="Modificar">Modificar</button>
+                <a class="btn boton-volver" asp-page="./Listar">Volver</a>
             </div>
         </div>
     </form>
@@ -69,7 +71,7 @@
     else
     {
         <div class="alert alert-danger" role="alert">El Cliente no existe</div>
-        <a class="btn btn-warning" asp-page="./Listar">Volver</a>
+        <a class="btn boton-volver" asp-page="./Listar">Volver</a>
     }
 
     @if (!string.IsNullOrEmpty(Model.Mensaje))

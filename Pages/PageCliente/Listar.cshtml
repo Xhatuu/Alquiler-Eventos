@@ -9,13 +9,14 @@
         <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
     }
 
-    <h1 class="display-4 text-center">Listado de Clientes</h1>
+    <h1 class="titulo-pagina">Listado de Clientes</h1>
     <div class="row">
         <div class="col text-right">
-            <a class="btn btn-success" asp-page="./Alta">Agregar</a>
+            <a class="btn boton-principal" asp-page="./Alta">Agregar</a>
         </div>
     </div>
-    <table class="table text-center">
+    <div class="tabla-contenedor">
+<table class="table">
         <thead>
             <tr>
                 <th>ID</th>
@@ -45,10 +46,10 @@
                         <td>@if (unCli.Activo) { <span>Sí</span> } else { <span>No</span> }</td>
                         <td>
                             <div>
-                                <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unCli.Id">
+                                <a class="btn boton-principal" asp-page="./Modificar" asp-route-id="@unCli.Id">
                                     Modificar
                                     </a>
-                                <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unCli.Id">
+                                <a class="btn boton-eliminar" asp-page="./Eliminar" asp-route-id="@unCli.Id">
                                     Eliminar
                                 </a>
                             </div>
@@ -66,4 +67,5 @@
             }
         </tbody>
     </table>
+</div>
 </div>

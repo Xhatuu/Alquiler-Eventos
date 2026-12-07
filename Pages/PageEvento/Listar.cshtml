@@ -4,14 +4,15 @@
     ViewData["Title"] = "Listado de eventos";
 }
 <div>
-    <h1 class="display-4 text-center">Listado de eventos</h1>
+    <h1 class="titulo-pagina">Listado de eventos</h1>
     <hr />
     @if (!string.IsNullOrEmpty(Model.Mensaje))
     {
         <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
     }
-    <a class="btn btn-success" asp-page="./Alta">Agregar</a>
-    <table class="table text-center">
+    <a class="btn boton-principal" asp-page="./Alta">Agregar</a>
+    <div class="tabla-contenedor">
+<table class="table">
         <thead><tr>
             <th>ID</th><th>Nombre</th><th>Tipo</th><th>Fecha</th><th>Ubicación</th>
             <th>Inicio</th><th>Fin</th><th>Asistentes</th><th>Acciones</th>
@@ -26,8 +27,8 @@
                     <td>@unEvento.Fecha.ToShortDateString()</td><td>@unEvento.Ubicacion</td>
                     <td>@unEvento.HoraInicio</td><td>@unEvento.HoraFin</td><td>@unEvento.CantAsistentes</td>
                     <td>
-                        <a class="btn btn-primary" asp-page="./Modificar" asp-route-id="@unEvento.Id">Modificar</a>
-                        <a class="btn btn-danger" asp-page="./Eliminar" asp-route-id="@unEvento.Id">Eliminar</a>
+                        <a class="btn boton-principal" asp-page="./Modificar" asp-route-id="@unEvento.Id">Modificar</a>
+                        <a class="btn boton-eliminar" asp-page="./Eliminar" asp-route-id="@unEvento.Id">Eliminar</a>
                     </td>
                 </tr>
             }
@@ -38,4 +39,5 @@
         }
         </tbody>
     </table>
+</div>
 </div>

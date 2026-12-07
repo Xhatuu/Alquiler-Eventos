@@ -78,14 +78,7 @@ namespace Alquiler_Eventos.Pages.PageEvento
                     throw new Exception("La cantidad de asistentes debe ser un número mayor que cero.");
                 }
                 DateTime Fecha;
-                try
-                {
-                    Fecha = DateTime.Parse(Request.Form["fecha"]);
-                }
-                catch (Exception)
-                {
-                    throw new Exception("Debe ingresar una fecha válida para el evento.");
-                }
+                Fecha = DateTime.Parse(Request.Form["fecha"]);
                 if (Request.Form["tipo"] == "")
                 {
                     throw new Exception("Debe ingresar el tipo de evento.");
@@ -93,15 +86,8 @@ namespace Alquiler_Eventos.Pages.PageEvento
 
                 DateTime HoraInicio;
                 DateTime HoraFin;
-                try
-                {
-                    HoraInicio = DateTime.Parse(horaInicio);
-                    HoraFin = DateTime.Parse(horaFin);
-                }
-                catch (Exception)
-                {
-                    throw new Exception("Debe ingresar horas válidas para el evento.");
-                }
+                HoraInicio = DateTime.Parse(horaInicio);
+                HoraFin = DateTime.Parse(horaFin);
                 if (HoraFin <= HoraInicio)
                 {
                     throw new Exception("La hora de fin debe ser posterior a la hora de inicio.");

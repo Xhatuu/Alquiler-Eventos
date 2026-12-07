@@ -3,14 +3,14 @@
 @{
     ViewData["Title"] = "Disponibilidad de equipamiento";
 }
-<h1 class="display-4 text-center">Disponibilidad de equipamiento</h1>
+<h1 class="titulo-pagina">Disponibilidad de equipamiento</h1>
 <hr />
 <p>Los extremos del período están incluidos. Sólo los equipos en estado Disponible pueden alquilarse. Se muestra cada depósito: unidades individualizadas y cantidades de los lotes registrados en él.</p>
 @if (!string.IsNullOrEmpty(Model.Mensaje))
 {
     <div class="alert alert-danger" role="alert">@Model.Mensaje</div>
 }
-<form method="post">
+<form method="post" class="formulario formulario-reporte">
     <div class="row">
         <div class="col-sm-3">
             <label for="fechaDesde">Desde:</label>
@@ -21,14 +21,15 @@
             <input class="form-control" type="date" id="fechaHasta" asp-for="fechaHasta" />
         </div>
         <div class="col-sm-3 mt-4">
-            <button class="btn btn-success" type="submit" asp-page-handler="Listar">Listar</button>
+            <button class="btn boton-principal" type="submit" asp-page-handler="Listar">Listar</button>
         </div>
     </div>
 </form>
 <hr />
 @if (Model.Consultado)
 {
-    <table class="table text-center">
+    <div class="tabla-contenedor">
+<table class="table">
         <thead><tr><th>Depósito</th><th>Tipo</th><th>Total registrado</th><th>Comprometido</th><th>Disponible</th></tr></thead>
         <tbody>
         @foreach (Dominio.TipoEquipamiento unTipo in Model.Tipos)
@@ -66,4 +67,5 @@
         }
         </tbody>
     </table>
+</div>
 }

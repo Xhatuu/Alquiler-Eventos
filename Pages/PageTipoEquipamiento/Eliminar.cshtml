@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Eliminar tipo de equipamiento";
 }
-<h1 class="display-4 text-center">Eliminar tipo de equipamiento</h1>
+<h1 class="titulo-pagina">Eliminar tipo de equipamiento</h1>
 <hr />
 @if (!string.IsNullOrEmpty(Model.Mensaje))
 {
@@ -14,7 +14,7 @@
     <p>¿Desea eliminar el tipo @Model.registro.Nombre?</p>
     <form method="post">
         <input type="hidden" name="id" value="@Model.registro.Id" />
-        <button class="btn btn-danger" type="submit" asp-page-handler="Eliminar">Eliminar</button>
+        <button class="btn boton-eliminar" type="submit" asp-page-handler="Eliminar">Eliminar</button>
     </form>
 }
-<a class="btn btn-warning mt-2" asp-page="./Listar">Volver</a>
+<a class="btn boton-volver mt-2" asp-page="./Listar">Volver</a>
